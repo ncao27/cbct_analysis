@@ -1,0 +1,177 @@
+{
+  "metrics": {
+    "phase_2d": {
+      "before": {
+        "body_dice": 0.9703327522170847,
+        "bright_dice": 0.16677275620623805,
+        "phase_rmse": 173.11705260964226,
+        "phase_mae": 75.626299918046485,
+        "propagated_edge_distance_pixels": 6.332335,
+        "redetected_edge_distance_pixels": 6.332335
+      },
+      "translation_only": {
+        "body_dice": 0.99634145413887265,
+        "bright_dice": 0.64099299809038823,
+        "phase_rmse": 88.501494728974578,
+        "phase_mae": 31.182161106127243,
+        "propagated_edge_distance_pixels": 2.26710629,
+        "redetected_edge_distance_pixels": 2.10749459
+      },
+      "final": {
+        "body_dice": 0.99910349333698012,
+        "bright_dice": 0.69820971867007675,
+        "phase_rmse": 71.786761172893733,
+        "phase_mae": 22.369240597013466,
+        "propagated_edge_distance_pixels": 1.70969,
+        "redetected_edge_distance_pixels": 1.29093063
+      },
+      "evaluation_pixels": 125681,
+      "initial_translation_forward_pixels": [
+        -12.167443149271008,
+        -0.12655404158247938
+      ],
+      "min_jacobian": 0.030588225836385423,
+      "fold_fraction": 0,
+      "valid_fraction": 0.9714813232421875,
+      "common_valid_fraction": 0.96949005126953125,
+      "body_median_total_displacement_pixels": 12.354074715884925,
+      "body_p95_total_displacement_pixels": 14.791849076259675,
+      "body_median_residual_displacement_pixels": 1.4141739584807156,
+      "body_p95_residual_displacement_pixels": 3.8971815268074455,
+      "feature_rmse_before_local": 0.030579021982828032,
+      "feature_rmse_after_local": 0.024665114343874053,
+      "independent_warp_max_abs": 3.637978807091713E-12,
+      "jacobian_diagnostics": {
+        "minimum_in_body_roi": 0.18774596182682057,
+        "maximum_in_body_roi": 1.7933288233097187,
+        "body_percentiles_1_5_50_95_99": [
+          0.62246429546229987,
+          0.77315756279789827,
+          0.9947236108111468,
+          1.2286454505442559,
+          1.3877936179801895
+        ],
+        "body_fraction_below_0p2": 7.9566521590375627E-6,
+        "body_fraction_above_5": 0,
+        "global_minimum_is_in_body_roi": false
+      },
+      "seconds": 0.46459383333333332,
+      "initial_translation_peak_correlation": 0.72791468890949351,
+      "slice_match_correlation": 0.75447365376816522,
+      "known_translation_estimator_error_pixels": 1.831026719408895E-15,
+      "reverse_consistency": {
+        "evaluation_pixels": 125359,
+        "median_pixels": 0.47867498989789165,
+        "p95_pixels": 2.0664517408894145,
+        "maximum_pixels": 6.1423719859809971,
+        "reverse_fold_fraction": 0
+      }
+    },
+    "slab_3d": {
+      "before": {
+        "phase_rmse": 158.06240158102332,
+        "phase_mae": 69.257067448989318,
+        "body_dice": 0.97056414581034955,
+        "bright_dice": 0.16210317460317461
+      },
+      "translation_only": {
+        "phase_rmse": 93.414518215884627,
+        "phase_mae": 28.886512024258366,
+        "body_dice": 0.9961336100171595,
+        "bright_dice": 0.62063492063492054
+      },
+      "final": {
+        "phase_rmse": 79.922159708826,
+        "phase_mae": 21.447792180469126,
+        "body_dice": 0.997268021971537,
+        "bright_dice": 0.65813674530187927
+      },
+      "evaluation_voxels": 409326,
+      "initial_translation_forward_voxels": [
+        -6.0837215746355042,
+        -0.063277020791239688,
+        0
+      ],
+      "min_jacobian": 0.19573823736797191,
+      "fold_fraction": 0,
+      "valid_fraction": 0.91533256979549638,
+      "common_valid_fraction": 0.90438214470358458,
+      "feature_rmse_before_local": 0.040518097335135395,
+      "feature_rmse_after_local": 0.034216797894016771,
+      "independent_warp_max_abs": 5.6843418860808015E-14,
+      "body_p95_residual_voxels": 1.6655027498056918,
+      "body_p95_absolute_slice_displacement": 1.177149948476411,
+      "jacobian_diagnostics": {
+        "minimum_in_body_roi": 0.48131862214523335,
+        "maximum_in_body_roi": 1.7918906580998788,
+        "body_percentiles_1_5_50_95_99": [
+          0.73444978763784619,
+          0.88241653470251036,
+          1.004333450896095,
+          1.147213661631417,
+          1.2890857410540522
+        ],
+        "body_fraction_below_0p2": 0,
+        "body_fraction_above_5": 0,
+        "global_minimum_is_in_body_roi": false
+      },
+      "seconds": 1.6109392083333334,
+      "fixed_slices": [
+        92,
+        108
+      ],
+      "moving_slices": [
+        63,
+        79
+      ],
+      "grid": [
+        256,
+        256,
+        17
+      ]
+    },
+    "checks": {
+      "audit_completed_before_registration": true,
+      "composition_matches_analytic_2d_and_3d": true,
+      "output_samples_original_moving_once": true,
+      "outside_support_is_nan": true,
+      "no_detected_folds": true,
+      "body_overlap_improved": true,
+      "bright_overlap_improved": true,
+      "propagated_edges_improved": true
+    }
+  },
+  "metadata": {
+    "fixed_phase": "portal venous",
+    "moving_phase": "delayed",
+    "case": "A",
+    "fixed_slice": 100,
+    "moving_slice": 71,
+    "encoding": "Inferred big-endian uint16 from file lengths; reported float32 conflicts with two bytes per voxel.",
+    "orientation": "Raw MATLAB slices transposed before registration; x=columns, y=rows, z=slices.",
+    "inplane_fov_mm": 400,
+    "native_pixel_spacing_mm": 0.78125,
+    "reported_slice_thickness_mm": 3,
+    "spatial_limit": "Missing DICOM origins/directions/confirmed slice spacing. Content-matched 2D and local slab experiment, not whole-volume physical registration. 3D smoothing is in anisotropic voxel units.",
+    "phase_limit": "PV and DEL are both post-contrast. This does not validate pre-injection versus post-injection registration.",
+    "intensity_units": "Stored pixel values, not calibrated HU. Display only: subtract assumed offset 8192, window [-200,300].",
+    "method": "Bounded normalized cross-correlation of bright-structure features for global translation, then unchanged default local-normalized demons.",
+    "composition": "Forward initial translation t; backward total D(x)=residualD(x)-t. Final values sample ORIGINAL moving image at x+D(x) once.",
+    "slice_selection": "Scan all 206 PV slices with bright-structure correlation allowing +/-48 native pixels. Highest score for DEL71 is PV100; visually inspect.",
+    "analysis_thresholds": "Slice/translation features: clip stored-8450 to [0,1000], exclude peripheral/table region. Body >7700 largest filled component; bright >8650 within body. Edges: clipped [7400,8800], Gaussian1, Canny [.05,.15]. Not calibrated tissue segmentations.",
+    "evaluation": "Before, translation-only and final metrics use identical common-valid masks/ROIs. Body/bright Dice use common-valid image support; intensity/edge metrics use eroded fixed body. Intensity mismatch includes real contrast changes.",
+    "contrast_warning": "Synthetic zero-motion enhancement causes up to 3.10 pixels spurious default-demons motion. Better similarity and positive Jacobians do not establish anatomical truth.",
+    "settings": {
+      "FieldSmoothing": 1.5,
+      "Iterations": [
+        100,
+        50,
+        25
+      ],
+      "NoiseFloor": 0.03,
+      "NormalizationSigma": 5,
+      "RegistrationMode": "local-normalized"
+    },
+    "matlab_version": "23.2.0.3097123 (R2023b) Update 11"
+  }
+}
