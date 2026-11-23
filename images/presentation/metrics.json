@@ -1,129 +1,295 @@
 {
   "insertion": {
-    "metrics": {
-      "reference_bandwidth": {
+    "case_a": {
+      "metrics": {
         "healthy": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 13.481640128954551,
-            "rmse": 21.975510018816692,
-            "bias": -0.994267245404034,
-            "max_absolute": 317.69859150842058
-          },
-          "interior": {
-            "pixels": 244596,
-            "mae": 11.577222122336526,
-            "rmse": 15.282760557897666,
-            "bias": -0.14817547802860831,
-            "max_absolute": 86.9342498699989
+            "mae": 14.964097322035894,
+            "rmse": 65.169954837896981,
+            "bias": -1.9437186535601652,
+            "max_absolute": 1572.953210352237
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 12.901121222217165,
-            "rmse": 17.191776275555483,
-            "bias": 0.0329218843330637,
-            "max_absolute": 86.9342498699989
+            "mae": 3.2272910341734105,
+            "rmse": 4.2899735143859434,
+            "bias": -0.00012491851435150435,
+            "max_absolute": 53.303518898426773
+          },
+          "placement_region": {
+            "pixels": 644,
+            "mae": 4.1030234159833405,
+            "rmse": 4.9199038987431605,
+            "bias": 0.11104233554843485,
+            "max_absolute": 12.985651588538531
           },
           "lesion": {
-            "pixels": 246,
-            "mae": 16.148271315343763,
-            "rmse": 20.524441185222869,
-            "bias": 0.025556825432405773,
-            "max_absolute": 61.867258043366746
+            "pixels": 215,
+            "mae": 3.8027355642036129,
+            "rmse": 4.54282195115517,
+            "bias": -0.019319970770253391,
+            "max_absolute": 12.985651588538531
+          },
+          "surrounding10pixels": {
+            "pixels": 832,
+            "mae": 3.4351143824601369,
+            "rmse": 4.2645963381174452,
+            "bias": -0.017066479092522312,
+            "max_absolute": 13.965535621032359
           }
         },
         "insertion": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 13.481976542105327,
-            "rmse": 21.975677050198868,
-            "bias": -0.994287059692368,
-            "max_absolute": 317.7830857504523
-          },
-          "interior": {
-            "pixels": 244596,
-            "mae": 11.577514408575398,
-            "rmse": 15.282988456025132,
-            "bias": -0.14821642013178035,
-            "max_absolute": 86.94192296674737
+            "mae": 14.965416698630651,
+            "rmse": 65.17020008828743,
+            "bias": -1.9437112353992396,
+            "max_absolute": 1572.9519892576491
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 12.901264000715695,
-            "rmse": 17.191517358210643,
-            "bias": 0.032846161953771338,
-            "max_absolute": 86.94192296674737
+            "mae": 3.229644339229758,
+            "rmse": 4.2967603183711764,
+            "bias": -0.00013798340934528588,
+            "max_absolute": 53.298321533337
+          },
+          "placement_region": {
+            "pixels": 644,
+            "mae": 4.4827398662899842,
+            "rmse": 5.8038636861163981,
+            "bias": 0.0626765020793721,
+            "max_absolute": 32.686668179871049
           },
           "lesion": {
-            "pixels": 246,
-            "mae": 15.98744824668797,
-            "rmse": 20.260078660981772,
-            "bias": 0.15284615343247926,
-            "max_absolute": 58.622809430491543
+            "pixels": 215,
+            "mae": 4.5671589446898677,
+            "rmse": 6.1743708792488023,
+            "bias": -0.5258728982405152,
+            "max_absolute": 32.686668179871049
+          },
+          "surrounding10pixels": {
+            "pixels": 832,
+            "mae": 3.6520284977693573,
+            "rmse": 4.7790276433572672,
+            "bias": 0.11467225442887988,
+            "max_absolute": 31.964715179835366
           }
         },
         "matched": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 7.51478289470563E-12,
-            "rmse": 9.89152058433594E-12,
-            "bias": -2.0143487284408164E-13,
-            "max_absolute": 1.191438059322536E-10
-          },
-          "interior": {
-            "pixels": 244596,
-            "mae": 7.5920921361900588E-12,
-            "rmse": 1.0005323268774245E-11,
-            "bias": -2.1118024044747946E-13,
-            "max_absolute": 1.191438059322536E-10
+            "mae": 2.6731540997065937E-12,
+            "rmse": 3.578454321298059E-12,
+            "bias": -2.3757910447438045E-15,
+            "max_absolute": 4.5474735088646412E-11
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 8.4787748802015563E-12,
-            "rmse": 1.1348750643942412E-11,
-            "bias": -2.653347290832329E-13,
-            "max_absolute": 1.191438059322536E-10
+            "mae": 2.845783289890711E-12,
+            "rmse": 3.7824554437654293E-12,
+            "bias": 3.5691557466653648E-14,
+            "max_absolute": 4.5474735088646412E-11
+          },
+          "placement_region": {
+            "pixels": 644,
+            "mae": 9.2135767614387945E-12,
+            "rmse": 1.1754136011101579E-11,
+            "bias": -5.0558866961911228E-13,
+            "max_absolute": 4.5474735088646412E-11
           },
           "lesion": {
-            "pixels": 246,
-            "mae": 3.576976113680114E-11,
-            "rmse": 4.3503551335678216E-11,
-            "bias": -7.90077308003556E-12,
-            "max_absolute": 1.0186340659856796E-10
+            "pixels": 215,
+            "mae": 1.1023921827070935E-11,
+            "rmse": 1.3726343532825784E-11,
+            "bias": 2.115103957611461E-13,
+            "max_absolute": 3.637978807091713E-11
+          },
+          "surrounding10pixels": {
+            "pixels": 832,
+            "mae": 8.6095916720716134E-12,
+            "rmse": 1.0970451326021072E-11,
+            "bias": -3.2575651577924594E-13,
+            "max_absolute": 4.5474735088646412E-11
           }
         },
         "incremental": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 0.06675496165360395,
-            "rmse": 0.17491136095123927,
-            "bias": -1.9814288334146507E-5,
-            "max_absolute": 15.958583515228383
-          },
-          "interior": {
-            "pixels": 244596,
-            "mae": 0.056645989734299226,
-            "rmse": 0.16149857873435028,
-            "bias": -4.09421031720399E-5,
-            "max_absolute": 15.958583515228383
+            "mae": 0.011469349639787699,
+            "rmse": 0.16977319742580763,
+            "bias": 7.41816092517996E-6,
+            "max_absolute": 34.029728989737123
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 0.025432220852643534,
-            "rmse": 0.16364586560672578,
-            "bias": -7.5722379292362E-5,
-            "max_absolute": 15.958583515228383
+            "mae": 0.013994889737434516,
+            "rmse": 0.23676218767919566,
+            "bias": -1.306489499378151E-5,
+            "max_absolute": 34.029728989737123
+          },
+          "placement_region": {
+            "pixels": 644,
+            "mae": 1.2770801768832449,
+            "rmse": 3.0985228634053819,
+            "bias": -0.048365833469062737,
+            "max_absolute": 34.029728989737123
           },
           "lesion": {
-            "pixels": 246,
-            "mae": 1.6653487113192242,
-            "rmse": 2.7261991475058278,
-            "bias": 0.1272893280000735,
-            "max_absolute": 15.958583515228383
+            "pixels": 215,
+            "mae": 2.4808459359781581,
+            "rmse": 4.558063535280299,
+            "bias": -0.50655292747026182,
+            "max_absolute": 34.029728989737123
+          },
+          "surrounding10pixels": {
+            "pixels": 832,
+            "mae": 0.62687838983581934,
+            "rmse": 1.8901688203037768,
+            "bias": 0.1317387335214022,
+            "max_absolute": 22.806293590924724
           }
         }
       },
-      "grid_bandwidth": {
+      "checks": {
+        "unmodified_outside_mask": true,
+        "identical_replacement_values": true,
+        "placement_containment": true,
+        "native_lesion_preserved": false,
+        "projection_linearity_relative_l2": 3.4526788374364641E-17,
+        "fbp_additivity_max_absolute": 6.9748876813102711E-11,
+        "matched_methods_max_absolute": 4.5474735088646412E-11,
+        "healthy_finer_integration_relative_l2": 1.6118876481770392E-7
+      },
+      "metadata": {
+        "case": "Case A DEL slice 71",
+        "raw_input": "lesion_insertion_project/cases without lesion/case a/ABD PEL AX 3 DEL_40cm_512x512x155.raw",
+        "raw_sha256": "198e04737b7391bbf3851aca3c6b23bbc744f70ca4ca85110139e2c133b5675a",
+        "lesion_source": "lesion_insertion_project/lesion modesl/case a/S13_I137_DEL_19x18.raw",
+        "lesion_sha256": "bbe8e1200bde37827d6fcbfff7372fe984914ad2ed20910bcf3f24be5e62bac6",
+        "annotation_source": "images/original_case_a/original_case_a_del_slice071.png",
+        "annotation_sha256": "5ef57943f85c445a23ee59be47a00dc3fbf9dc0be969c1ea6c511ed31c279a61",
+        "decoding": "Big-endian uint16 inferred from file size and prior checks; HU conversion metadata unavailable.",
+        "array_orientation": "All image/mask arrays use display orientation (row vertical, column horizontal). Transpose only at the reference projector/FBP boundary. Sinograms: views by detector elements.",
+        "display": "Uniform stored value minus 8192, window [-200,300], display only; not confirmed HU.",
+        "replacement": "delta = mask .* (absolute lesion - healthy). Direct input = healthy + delta. Exactly the same delta and mask are used in both methods.",
+        "matched_comparison": "Projection method B(A(H)+A(delta)); image method independently B(A(H+delta)). Direct replacement H+delta is also shown.",
+        "errors": "Signed pixel errors: healthy B(A(H))-H; insertion B(A(H)+A(delta))-(H+delta); matched B(A(H)+A(delta))-B(A(H+delta)); incremental (B(A(H)+A(delta))-B(A(H)))-delta. The incremental difference is diagnostic only.",
+        "resize": "Identity at scale 1. Otherwise isotropic imresize with bilinear antialiasing of intensity*mask and mask, divided for foreground-only averaging; nearest-neighbor output mask. Zero background is excluded from intensity averages.",
+        "not_applied": "No baseline subtraction/restoration, gain or offset fitting, error-map correction, post-reconstruction denoising, rotation or anisotropic deformation.",
+        "geometry": {
+          "fov_mm": 400,
+          "image_size": [
+            512,
+            512
+          ],
+          "source_to_isocenter_mm": 750,
+          "source_to_detector_mm": 1200,
+          "detector_elements": 2480,
+          "detector_pitch_mm": 0.35,
+          "views": 2000,
+          "pixel_spacing_mm": 0.78125,
+          "slice_thickness_mm": 3,
+          "detector": "curved"
+        },
+        "selected_max_step_mm": 0.1201923076923077,
+        "healthy_computation": "Fresh full forward projection and grid-bandwidth FBP of Case A raw DEL slice 71.",
+        "forward_model": "Cubic convolution of the unchanged samples with zero samples outside the rectangular array; midpoint ray integration on its bounded support",
+        "backprojector": "Professor equiangular fan FBP; normalized detector interpolation; complete filtered-convolution domain; double precision",
+        "filter": "Band-limited ramp with angular cutoff SID/(2*dx); same fan-beam sin(gamma) kernel correction",
+        "angular_cutoff_cycles_per_radian": 480,
+        "boundary": "Four zero samples added outside each array edge; original coordinates and values unchanged; this is an explicit boundary-model change from hard extrapolation at the last pixel center",
+        "filter_domain": "Zero extension of raw projections for linear convolution; filtered samples cover all reconstruction angles. Physical 2480 detector samples and their spacing are unchanged.",
+        "filter_limit": "Cutoff defined at isocenter; fan-beam spatial response varies with position. Resolution and ringing differ from the original detector-Nyquist ramp.",
+        "validation_source": "images/direct_reference_case_b_del_slice071/validate_reference_numerics.m",
+        "validation_source_sha256": "54f1ed2103bba7fb36e3d7a3b535af197515d0b27e441473e6e5445c8d488959",
+        "reference_fbp_sha256": "325c1cf694447f2d586bbdbdb4016c1c41d79ff03b1cd42c0b9cd65935efa1d8",
+        "workflow_sha256": "7c5c7b8b1faf279e1596d40d6cce93eec1dc54b71bf880c630b9285e5dc0cdeb",
+        "matlab_version": "23.2.0.3097123 (R2023b) Update 11"
+      },
+      "placement": {
+        "location": "Viewer-right lateral body-wall muscle, within the owner-marked strip",
+        "polygon_columns_rows": [
+          [
+            439,
+            222
+          ],
+          [
+            452,
+            222
+          ],
+          [
+            455,
+            232
+          ],
+          [
+            455,
+            252
+          ],
+          [
+            453,
+            262
+          ],
+          [
+            439,
+            262
+          ],
+          [
+            439,
+            250
+          ],
+          [
+            438,
+            237
+          ],
+          [
+            437,
+            230
+          ]
+        ],
+        "scale": 0.95,
+        "display_patch_rows": [
+          230,
+          247
+        ],
+        "display_patch_columns": [
+          439,
+          457
+        ],
+        "source_patch_size_rows_columns": [
+          18,
+          19
+        ],
+        "inserted_patch_size_rows_columns": [
+          18,
+          19
+        ],
+        "source_mask_pixels": 246,
+        "inserted_mask_pixels": 215,
+        "fraction_inside_placement_region": 1,
+        "minimum_distance_to_outside_region_pixel_centers": 1,
+        "scale_fit_attempts": [
+          {
+            "scale": 1,
+            "patch_rows": 18,
+            "patch_columns": 19,
+            "mask_pixels": 246,
+            "valid_translations": 0
+          },
+          {
+            "scale": 0.95,
+            "patch_rows": 18,
+            "patch_columns": 19,
+            "mask_pixels": 215,
+            "valid_translations": 15
+          }
+        ],
+        "roi_interpretation": "Manually selected interior placement region informed by the owner-marked muscle and clean slice; not an independently validated anatomical segmentation.",
+        "physical_size_limit": "Lesion source spacing is unknown. Scale refers to pixel geometry; no true tumor size in millimeters is asserted."
+      }
+    },
+    "case_b": {
+      "metrics": {
         "healthy": {
           "all_pixels": {
             "pixels": 262144,
@@ -132,13 +298,6 @@
             "bias": -1.9531531042952288,
             "max_absolute": 1219.5993062466537
           },
-          "interior": {
-            "pixels": 244596,
-            "mae": 6.5939150932199784,
-            "rmse": 11.013592310331775,
-            "bias": -0.094106151344772251,
-            "max_absolute": 140.10857675950319
-          },
           "central150mm": {
             "pixels": 115816,
             "mae": 3.3382443592447126,
@@ -146,132 +305,279 @@
             "bias": 0.0047523907377643535,
             "max_absolute": 36.376922435812048
           },
+          "placement_region": {
+            "pixels": 524,
+            "mae": 2.6219580504554543,
+            "rmse": 3.1799382339730822,
+            "bias": -0.016680114928903519,
+            "max_absolute": 9.8981020944465854
+          },
           "lesion": {
             "pixels": 246,
-            "mae": 3.99559153407767,
-            "rmse": 5.2058240120799182,
-            "bias": -0.065537758532025148,
-            "max_absolute": 16.37656155867171
+            "mae": 2.4423631671993906,
+            "rmse": 3.0068177034006589,
+            "bias": 0.038470372175936983,
+            "max_absolute": 9.8981020944465854
+          },
+          "surrounding10pixels": {
+            "pixels": 859,
+            "mae": 2.6705973038224466,
+            "rmse": 3.2770685824573542,
+            "bias": 0.00499400435929666,
+            "max_absolute": 9.9982282841074266
           }
         },
         "insertion": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 14.898787883900789,
-            "rmse": 64.859567554532674,
-            "bias": -1.9531672389171113,
-            "max_absolute": 1219.5988755274032
-          },
-          "interior": {
-            "pixels": 244596,
-            "mae": 6.6037379918609647,
-            "rmse": 11.034171845116775,
-            "bias": -0.094118178490833218,
-            "max_absolute": 140.11985839027511
+            "mae": 14.890337121105032,
+            "rmse": 64.856351708314634,
+            "bias": -1.9531426816268924,
+            "max_absolute": 1219.6030031968867
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 3.3590493682403393,
-            "rmse": 4.673376071002501,
-            "bias": 0.0046698386350415158,
-            "max_absolute": 107.10692033772466
+            "mae": 3.3398722557408314,
+            "rmse": 4.5714710249288588,
+            "bias": 0.0047533341458995543,
+            "max_absolute": 36.378605628264268
+          },
+          "placement_region": {
+            "pixels": 524,
+            "mae": 2.9632917451697685,
+            "rmse": 3.7185539217098253,
+            "bias": -0.018413554108431228,
+            "max_absolute": 18.376266721817956
           },
           "lesion": {
             "pixels": 246,
-            "mae": 8.3010383553499167,
-            "rmse": 15.333038573265618,
-            "bias": 0.77020614009410848,
-            "max_absolute": 89.806676054477066
+            "mae": 2.8298264900708592,
+            "rmse": 3.5795764072784642,
+            "bias": -0.011030462166295697,
+            "max_absolute": 18.376266721817956
+          },
+          "surrounding10pixels": {
+            "pixels": 859,
+            "mae": 2.7710532294346994,
+            "rmse": 3.4505317063105232,
+            "bias": 0.019371254559617256,
+            "max_absolute": 17.999020554296294
           }
         },
         "matched": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 2.9955979933610948E-12,
-            "rmse": 3.9589917261342283E-12,
-            "bias": -3.6464482082161458E-14,
-            "max_absolute": 5.2750692702829838E-11
-          },
-          "interior": {
-            "pixels": 244596,
-            "mae": 3.0513711595762296E-12,
-            "rmse": 4.0271128913724855E-12,
-            "bias": -3.5108705678506548E-14,
-            "max_absolute": 5.2750692702829838E-11
+            "mae": 2.9268854626464478E-12,
+            "rmse": 3.9040294760480972E-12,
+            "bias": 5.8669421995312734E-14,
+            "max_absolute": 5.4569682106375694E-11
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 3.523812940766034E-12,
-            "rmse": 4.66867958929164E-12,
-            "bias": -3.5071176159752517E-14,
-            "max_absolute": 5.2750692702829838E-11
+            "mae": 3.4317059490110549E-12,
+            "rmse": 4.5920613683843287E-12,
+            "bias": 8.166259760082096E-14,
+            "max_absolute": 5.4569682106375694E-11
+          },
+          "placement_region": {
+            "pixels": 524,
+            "mae": 1.0615399992448911E-11,
+            "rmse": 1.3497473620938794E-11,
+            "bias": 1.8745310647228293E-13,
+            "max_absolute": 5.4569682106375694E-11
           },
           "lesion": {
             "pixels": 246,
-            "mae": 1.190107091466283E-11,
-            "rmse": 1.4654954613823593E-11,
-            "bias": -2.3107080837726834E-12,
-            "max_absolute": 4.0017766878008842E-11
+            "mae": 1.1128370131449244E-11,
+            "rmse": 1.4201553381903948E-11,
+            "bias": 7.4682085267533134E-13,
+            "max_absolute": 5.4569682106375694E-11
+          },
+          "surrounding10pixels": {
+            "pixels": 859,
+            "mae": 9.4422278817357085E-12,
+            "rmse": 1.1956778120764315E-11,
+            "bias": -6.352698731824877E-15,
+            "max_absolute": 4.3655745685100555E-11
           }
         },
         "incremental": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 0.0399360761191371,
-            "rmse": 0.6882132791453841,
-            "bias": -1.4134621882518536E-5,
-            "max_absolute": 98.845750423590289
-          },
-          "interior": {
-            "pixels": 244596,
-            "mae": 0.041945011215920321,
-            "rmse": 0.71246000197938175,
-            "bias": -1.2027146060961623E-5,
-            "max_absolute": 98.845750423590289
+            "mae": 0.0087168765981123289,
+            "rmse": 0.12032086376682447,
+            "bias": 1.0422668336530827E-5,
+            "max_absolute": 19.947954884890351
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 0.073728031677070011,
-            "rmse": 1.0352113072106355,
-            "bias": -8.2552102722837538E-5,
-            "max_absolute": 98.845750423590289
+            "mae": 0.0157987691097215,
+            "rmse": 0.18091824982044685,
+            "bias": 9.4340813520083777E-7,
+            "max_absolute": 19.947954884890351
+          },
+          "placement_region": {
+            "pixels": 524,
+            "mae": 1.6575825843328424,
+            "rmse": 2.6679829020974597,
+            "bias": -0.0017334391795277098,
+            "max_absolute": 19.947954884890351
           },
           "lesion": {
             "pixels": 246,
-            "mae": 9.30404452444181,
-            "rmse": 16.230504797497517,
-            "bias": 0.83574389862613363,
-            "max_absolute": 92.869667619186657
+            "mae": 2.3809176707026958,
+            "rmse": 3.2220161175219473,
+            "bias": -0.04950083434223268,
+            "max_absolute": 19.947954884890351
+          },
+          "surrounding10pixels": {
+            "pixels": 859,
+            "mae": 0.43695010597229167,
+            "rmse": 1.1862631160740735,
+            "bias": 0.014377250200320598,
+            "max_absolute": 14.481054288742598
           }
         }
+      },
+      "checks": {
+        "unmodified_outside_mask": true,
+        "identical_replacement_values": true,
+        "placement_containment": true,
+        "native_lesion_preserved": true,
+        "projection_linearity_relative_l2": 3.8560785132303707E-17,
+        "fbp_additivity_max_absolute": 7.2450771944343462E-11,
+        "matched_methods_max_absolute": 5.4569682106375694E-11,
+        "healthy_finer_integration_relative_l2": 1.6478877183465374E-7
+      },
+      "metadata": {
+        "case": "Case B DEL slice 71",
+        "raw_input": "lesion_insertion_project/cases without lesion/case b/ABD PEL AX 3 DEL_40cm_512x512x142.raw",
+        "raw_sha256": "135f1aec17ccc5c762a7e393768683a35f7e81f9e57d0411632a7af21dd513e6",
+        "lesion_source": "lesion_insertion_project/lesion modesl/case a/S13_I137_DEL_19x18.raw",
+        "lesion_sha256": "bbe8e1200bde37827d6fcbfff7372fe984914ad2ed20910bcf3f24be5e62bac6",
+        "annotation_source": "images/original_case_a/original_case_b_del_slice071.png",
+        "annotation_sha256": "2e79ae3533b77d83dbb670f1a54bb5afa9336a8417c7383704d258f978eddae3",
+        "decoding": "Big-endian uint16 inferred from file size and prior checks; HU conversion metadata unavailable.",
+        "array_orientation": "All image/mask arrays use display orientation (row vertical, column horizontal). Transpose only at the reference projector/FBP boundary. Sinograms: views by detector elements.",
+        "display": "Uniform stored value minus 8192, window [-200,300], display only; not confirmed HU.",
+        "replacement": "delta = mask .* (absolute lesion - healthy). Direct input = healthy + delta. Exactly the same delta and mask are used in both methods.",
+        "matched_comparison": "Projection method B(A(H)+A(delta)); image method independently B(A(H+delta)). Direct replacement H+delta is also shown.",
+        "errors": "Signed pixel errors: healthy B(A(H))-H; insertion B(A(H)+A(delta))-(H+delta); matched B(A(H)+A(delta))-B(A(H+delta)); incremental (B(A(H)+A(delta))-B(A(H)))-delta. The incremental difference is diagnostic only.",
+        "resize": "Identity at scale 1. Otherwise isotropic imresize with bilinear antialiasing of intensity*mask and mask, divided for foreground-only averaging; nearest-neighbor output mask. Zero background is excluded from intensity averages.",
+        "not_applied": "No baseline subtraction/restoration, gain or offset fitting, error-map correction, post-reconstruction denoising, rotation or anisotropic deformation.",
+        "geometry": {
+          "fov_mm": 400,
+          "image_size": [
+            512,
+            512
+          ],
+          "source_to_isocenter_mm": 750,
+          "source_to_detector_mm": 1200,
+          "detector_elements": 2480,
+          "detector_pitch_mm": 0.35,
+          "views": 2000,
+          "pixel_spacing_mm": 0.78125,
+          "slice_thickness_mm": 3,
+          "detector": "curved"
+        },
+        "selected_max_step_mm": 0.1201923076923077,
+        "healthy_computation": "Reused unchanged validated Case B projections and grid-bandwidth reconstruction after exact raw-slice equality check.",
+        "forward_model": "Cubic convolution of the unchanged samples with zero samples outside the rectangular array; midpoint ray integration on its bounded support",
+        "backprojector": "Professor equiangular fan FBP; normalized detector interpolation; complete filtered-convolution domain; double precision",
+        "filter": "Band-limited ramp with angular cutoff SID/(2*dx); same fan-beam sin(gamma) kernel correction",
+        "angular_cutoff_cycles_per_radian": 480,
+        "boundary": "Four zero samples added outside each array edge; original coordinates and values unchanged; this is an explicit boundary-model change from hard extrapolation at the last pixel center",
+        "filter_domain": "Zero extension of raw projections for linear convolution; filtered samples cover all reconstruction angles. Physical 2480 detector samples and their spacing are unchanged.",
+        "filter_limit": "Cutoff defined at isocenter; fan-beam spatial response varies with position. Resolution and ringing differ from the original detector-Nyquist ramp.",
+        "validation_source": "images/direct_reference_case_b_del_slice071/validate_reference_numerics.m",
+        "validation_source_sha256": "54f1ed2103bba7fb36e3d7a3b535af197515d0b27e441473e6e5445c8d488959",
+        "reference_fbp_sha256": "325c1cf694447f2d586bbdbdb4016c1c41d79ff03b1cd42c0b9cd65935efa1d8",
+        "workflow_sha256": "7c5c7b8b1faf279e1596d40d6cce93eec1dc54b71bf880c630b9285e5dc0cdeb",
+        "matlab_version": "23.2.0.3097123 (R2023b) Update 11"
+      },
+      "placement": {
+        "location": "Viewer-left posterior muscle, within the owner-marked posterior region",
+        "polygon_columns_rows": [
+          [
+            226,
+            355
+          ],
+          [
+            231,
+            352
+          ],
+          [
+            238,
+            353
+          ],
+          [
+            240,
+            350
+          ],
+          [
+            247,
+            351
+          ],
+          [
+            250,
+            358
+          ],
+          [
+            257,
+            364
+          ],
+          [
+            256,
+            369
+          ],
+          [
+            248,
+            372
+          ],
+          [
+            235,
+            371
+          ],
+          [
+            226,
+            368
+          ],
+          [
+            223,
+            362
+          ]
+        ],
+        "scale": 1,
+        "display_patch_rows": [
+          353,
+          370
+        ],
+        "display_patch_columns": [
+          232,
+          250
+        ],
+        "source_patch_size_rows_columns": [
+          18,
+          19
+        ],
+        "inserted_patch_size_rows_columns": [
+          18,
+          19
+        ],
+        "source_mask_pixels": 246,
+        "inserted_mask_pixels": 246,
+        "fraction_inside_placement_region": 1,
+        "minimum_distance_to_outside_region_pixel_centers": 1.41421354,
+        "scale_fit_attempts": {
+          "scale": 1,
+          "patch_rows": 18,
+          "patch_columns": 19,
+          "mask_pixels": 246,
+          "valid_translations": 16
+        },
+        "roi_interpretation": "Manually selected interior placement region informed by the owner-marked muscle and clean slice; not an independently validated anatomical segmentation.",
+        "physical_size_limit": "Lesion source spacing is unknown. Scale refers to pixel geometry; no true tumor size in millimeters is asserted."
       }
-    },
-    "metadata": {
-      "case": "Case B DEL slice 71",
-      "source": "images/direct_reference_case_b_del_slice071/07_arrays.mat",
-      "status": "Existing illustrative placement only. Not an approved muscle location. No new or moved insertion.",
-      "lesion": "Case A S13_I137_DEL_19x18.raw; 246 nonzero pixels; original values and 1:1 pixel mapping retained.",
-      "display_patch_rows": [
-        251,
-        268
-      ],
-      "display_patch_columns": [
-        166,
-        184
-      ],
-      "array_orientation": "All arrays in this presentation MAT use display orientation: row vertical, column horizontal.",
-      "primary_filter": "Grid-derived ramp bandwidth: matches the owner-selected Updated FBP: grid-bandwidth result and Projection insertion: grid bandwidth panels.",
-      "primary_source_fields": [
-        "healthy_reconstruction",
-        "projection_domain",
-        "matched_image_domain"
-      ],
-      "primary_array_field": "grid",
-      "primary_metrics_field": "grid_bandwidth",
-      "reference_filter_control": "Original reference-bandwidth arrays/metrics retained as numerical controls only; not rendered in the presentation figures.",
-      "units": "Stored pixel values, not calibrated HU. Display only: assumed offset 8192 and window [-200,300].",
-      "errors": "Insertion: projection reconstruction minus direct image replacement. Matched: projection reconstruction minus reconstructed image replacement. Incremental: (projection reconstruction - healthy reconstruction) - intended lesion delta.",
-      "computation": "Numerical arrays reused unchanged; only layout and error summaries regenerated. No baseline correction, gain fitting, denoising or new insertion."
     }
   },
   "projections": {
@@ -318,6 +624,5 @@
       "maximum_integration_step_mm": 0.1201923076923077
     }
   },
-  "case_a_insertion": "Deferred at owner request: wait for location instructions before changing or adding insertions.",
   "registration": "Existing audited results copied exactly. No demons implementation defect was found; no Case B correction was needed."
 }
