@@ -1,8 +1,11 @@
 # Presentation images — start here
 
 This folder collects the current presentation material in four sections.
-There are **30 PNGs**. Earlier result directories remain intact for provenance.
-The old erroneous reconstruction panels are excluded from this set.
+There are **27 curated PNGs**, plus the owner's pasted reference folder.
+The main reconstruction/insertion figures use the owner's selected
+**grid-bandwidth results**. Earlier result directories remain intact for provenance.
+Old reconstruction controls are excluded from the curated figures; the pasted
+reference folder is preserved exactly, including its original comparison panels.
 
 | Folder | Contents |
 | --- | --- |
@@ -32,7 +35,7 @@ created and no Case B lesion was moved. Both await location instructions.
 
 ## Insertion comparisons and errors
 
-Start with the corrected reference-bandwidth figures:
+Start with the selected grid-bandwidth figures:
 
 - [Healthy input, corrected reconstruction, and error](02_insertions/case_b_existing_placement/01_healthy_input_reconstruction_error.png)
 - [Image-domain/projection-domain insertion comparison](02_insertions/case_b_existing_placement/02_insertion_comparison.png)
@@ -44,17 +47,29 @@ followed by FBP, and image replacement followed by the same projection/FBP
 pipeline. The bottom row zooms into the existing lesion location. No old
 artifact-heavy reconstruction appears as a comparison panel.
 
-The primary figures retain the corrected FBP's reference ramp bandwidth. This
-is the numerically corrected result, not the original buggy reconstruction.
-The [optional grid-bandwidth folder](02_insertions/case_b_existing_placement/grid_bandwidth_optional/)
-contains the same three comparison/error layouts for the smoother bandwidth
-alternative. Its different resolution/error tradeoff remains explicit:
+The primary figures now use exactly the numerical arrays behind the owner's
+chosen top-right panels in `02_insertions/direct_reference_case_b_del_slice071/`:
+`01_reconstruction.png` ("Updated FBP: grid-bandwidth result") and
+`02_lesion_insertion.png` ("Projection insertion: grid bandwidth"). The fields
+are `healthy_reconstruction`, `projection_domain`, and `matched_image_domain`.
+All main error panels use these same grid-bandwidth arrays. No new denoising,
+image correction, or parameter fitting was performed.
 
-| RMSE, stored units | Corrected reference bandwidth | Grid bandwidth |
-| --- | ---: | ---: |
-| Healthy reconstruction, all pixels | 21.97551 | 64.85631 |
-| Projection insertion vs direct replacement, lesion mask | 20.26008 | 15.33304 |
-| Reconstructed lesion change vs intended change, lesion mask | 2.72620 | 16.23050 |
+The former default selected the wider reference bandwidth and displayed more
+ringing. Those previous figures and the duplicate optional-grid folder are
+preserved outside this presentation set in
+[the prior-output archive](../presentation_archive/before_grid_selection/).
+The exporter now produces only the selected grid-bandwidth comparison set.
+
+| RMSE, stored units | Selected grid bandwidth |
+| --- | ---: |
+| Healthy reconstruction, all pixels | 64.85631 |
+| Projection insertion vs direct replacement, lesion mask | 15.33304 |
+| Reconstructed lesion change vs intended change, lesion mask | 16.23050 |
+
+These remain measured errors of the chosen result; a cleaner CT display does
+not imply zero pixel error. The original bandwidth controls remain in the
+numerical data and historical validation report for reproducibility.
 
 Errors have distinct meanings. Projection reconstruction minus direct image
 replacement includes reconstruction error. Comparing the two methods after
@@ -65,8 +80,9 @@ this is a diagnostic difference, not a correction applied to an image.
 
 The arrays and signed pixel errors are in
 `02_insertions/case_b_existing_placement/arrays.mat`, in display orientation
-(row vertical, column horizontal). [metrics.json](metrics.json) contains
-aggregate errors and provenance. All insertion arrays were reused from the
+(row vertical, column horizontal). Use its `grid` structure for the displayed
+results. [metrics.json](metrics.json) identifies `grid_bandwidth` as the selected
+metrics; reference-bandwidth metrics are retained as controls. All insertion arrays were reused from the
 [corrected numerical validation](../direct_reference_case_b_del_slice071/README.md);
 only layouts and summaries changed.
 
@@ -120,10 +136,14 @@ are native 512 x 512, with no registration or inserted lesions. The lesion PNG
 is 19 columns x 18 rows, with unknown physical pixel spacing. PNGs are display
 previews; numerical values remain in the original raw/MAT data.
 
-The existing reconstruction and registration data were not overwritten.
-All 120 pre-existing files in the preservation inventory, excluding the
-intentional `AGENTS.md` guidance update, were verified unchanged. All 30 PNGs
-and two MAT outputs in this folder are Git-ignored. Code and aggregate reports
+The original validated reconstruction and registration data were not overwritten.
+The owner's pasted reference arrays match the canonical validated arrays
+byte-for-byte. The updated main images and signed errors were checked for exact
+numerical equality against that pasted source, then visually inspected.
+The previous main figures/arrays and duplicate optional figures were archived
+with verified unchanged bytes. All curated PNGs and MAT outputs, the archive,
+and the image/array files in the pasted reference folder remain Git-ignored.
+Code and aggregate reports
 are committed separately; patient images/arrays are not committed or pushed.
 
 To reproduce from the repository root in MATLAB R2023b with Image Processing
