@@ -1,6 +1,6 @@
 function prepare_reconstruction_projections(stage)
 % Presentation exports from corrected results; no new/relocated insertions.
-% Stages: reconstruction, projections, metrics. Patient outputs remain ignored.
+% Stages: reconstruction, figures, projections, metrics. Patient outputs remain ignored.
 % Eight projections are freshly evaluated using the validated projector body.
 % Presentation selection: grid bandwidth, matching the owner's chosen panels.
 if nargin<1,stage='reconstruction';end
@@ -8,6 +8,12 @@ out=fileparts(mfilename('fullpath'));root=fileparts(fileparts(out));
 source=fullfile(root,'images/direct_reference_case_b_del_slice071/07_arrays.mat');
 insertionFolder=fullfile(out,'02_insertions/case_b_existing_placement');
 projectionFolder=fullfile(out,'04_projections/case_b_del_slice071');
+if strcmp(stage,'figures')
+ % Title/layout-only regeneration leaves saved numerical results untouched.
+ s=load(fullfile(insertionFolder,'arrays.mat'),'healthy','imageDomain','lesionMask','grid');
+ renderSet(insertionFolder,'FBP: grid-derived bandwidth',s.healthy,s.imageDomain,s.lesionMask,s.grid);
+ return
+end
 if strcmp(stage,'metrics')
  a=load(fullfile(insertionFolder,'arrays.mat'),'metrics','metadata');
  p=load(fullfile(projectionFolder,'profiles.mat'),'checks','metadata');
@@ -54,7 +60,7 @@ if strcmp(stage,'reconstruction')
  assert(isequal(grid.healthy_reconstruction,s.healthy_reconstruction'));
  assert(isequal(grid.projection_insertion,s.projection_domain'));
  assert(isequal(grid.matched_image_reconstruction,s.matched_image_domain'));
- renderSet(insertionFolder,'Updated FBP: grid-bandwidth result',healthy,imageDomain,lesionMask,grid);
+ renderSet(insertionFolder,'FBP: grid-derived bandwidth',healthy,imageDomain,lesionMask,grid);
  % Standalone lesion and a larger labeled view suitable for slides.
  originalFolder=fullfile(out,'01_originals');if ~isfolder(originalFolder),mkdir(originalFolder);end
  preview=uint8(round(255*min(max((lesionPatch-8192+200)/500,0),1)));
@@ -137,8 +143,8 @@ function renderSet(folder,filterLabel,healthy,imageDomain,mask,s)
 [rows,cols]=find(mask);box=[min(cols)-.5 min(rows)-.5 max(cols)-min(cols)+1 max(rows)-min(rows)+1];
 crop=[max(1,min(cols)-20) min(512,max(cols)+20) max(1,min(rows)-20) min(512,max(rows)+20)];
 f=figure('Visible','off','Color','w','Position',[20 20 1550 600]);t=tiledlayout(f,1,3,'Padding','loose');
-title(t,{'Case B DEL slice 71: original input and corrected reconstruction',filterLabel});
-ct(healthy,'Original input');ct(s.healthy_reconstruction,'Corrected reconstruction');
+title(t,{'Case B DEL slice 71: healthy patient reconstruction',filterLabel});
+ct(healthy,'Input image');ct(s.healthy_reconstruction,'Reconstructed image');
 map(s.healthy_error,[-100 100],'Reconstruction - input (stored units)');
 finish(f,fullfile(folder,'01_healthy_input_reconstruction_error.png'),3);
 f=figure('Visible','off','Color','w','Position',[20 20 1550 1000]);t=tiledlayout(f,2,3,'Padding','loose');
