@@ -69,7 +69,7 @@ inserted masks. Containment checks validate placement within these chosen ROIs.
 | --- | --- |
 | `00_muscle_placement.png` | Full healthy image and target, muscle close-up before insertion, direct insertion close-up |
 | `01_healthy_input_reconstruction_error.png` | Input image, reconstructed image, signed reconstruction error |
-| `02_insertion_comparison.png` | Direct image replacement, projection insertion + FBP, image replacement + FBP; full images and lesion details |
+| `02_insertion_comparison.png` | Left to right: direct image replacement, image replacement + FBP, projection insertion + FBP; full images and lesion details |
 | `03_insertion_errors.png` | Projection reconstruction minus direct insertion, its lesion detail, incremental lesion error, matched-method residual |
 | `04_lesion_source_and_mask.png` | Source lesion, patch used for this case, insertion mask |
 
