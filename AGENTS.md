@@ -27,11 +27,16 @@ These instructions carry forward the owner's playbook at
   the owner requests that they be untracked; ignore rules alone do not untrack them.
 - The research goal is forward projection of healthy and lesion images, followed
   by image-domain or projection-domain lesion insertion for muscle metastases.
-  The owner identified the marked bilateral body-wall muscle strips in
-  `images/original_case_a/original_case_a_del_slice071.png` as intended targets;
-  preserve that annotated image. Earlier Case B insertion placement was
-  illustrative and is not an approved muscle location. Await the owner's
-  location instructions before changing or adding insertions in either case.
-  The reference scripts have not yet been integrated with the retained
-  lesion/visualization helpers.
+  The owner authorized insertion in the marked muscle regions in both
+  `images/original_case_a/original_case_a_del_slice071.png` and
+  `images/original_case_a/original_case_b_del_slice071.png`; preserve both
+  annotated originals. Use the native lesion size where it fits and uniform
+  geometric shrinking only when necessary. Within each case, both insertion
+  methods must use the same lesion patch, mask, and replacement difference.
+  Current presentation results are in `images/presentation/02_insertions/`
+  under `case_a_muscle/` and `case_b_muscle/`, reproduced by
+  `images/presentation/insert_muscle_lesions.m`. Keep the selected grid-derived
+  FBP bandwidth and neutral panel titles. Earlier Case B placement remains a
+  historical experiment, not the current muscle target. The muscle workflow
+  reuses the validated numerical helpers while preserving `li_fbp/`.
 - Removed experiments remain available in Git history; see `docs/cleanup.md`.
