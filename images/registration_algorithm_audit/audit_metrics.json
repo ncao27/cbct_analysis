@@ -1,0 +1,116 @@
+{
+  "matlab_version": "23.2.0.3097123 (R2023b) Update 11",
+  "scope": "Synthetic software/numerical audit; not clinical accuracy validation",
+  "limits": "Motion accuracy is evaluated only on declared informative interior ROIs. Contrast-only response is diagnostic, not assumed zero.",
+  "acceptance": {
+    "warp_max_abs": 1E-9,
+    "jacobian_max_abs": 1E-12,
+    "median_endpoint_2d_pixels": 0.5,
+    "p95_endpoint_2d_pixels": 1.5,
+    "median_endpoint_3d_voxels": 0.75,
+    "p95_endpoint_3d_voxels": 2
+  },
+  "identity_2d_exact": true,
+  "translations_2d": [
+    {
+      "shift": [
+        4,
+        -3
+      ],
+      "metrics": {
+        "evaluation_voxels": 4680,
+        "median_endpoint": 0.080436795627866264,
+        "p95_endpoint": 0.32706030037309325,
+        "maximum_endpoint": 0.75065037545541224,
+        "rmse_before": 0.079270948963892446,
+        "rmse_after": 0.001892481468728915,
+        "independent_warp_max_abs": 2.2204460492503131E-16,
+        "valid_fraction": 0.9391741071428571,
+        "min_jacobian": 0.772850114822274,
+        "nonpositive_jacobian_fraction": 0
+      }
+    },
+    {
+      "shift": [
+        -3,
+        2.5
+      ],
+      "metrics": {
+        "evaluation_voxels": 4680,
+        "median_endpoint": 0.070760787201992567,
+        "p95_endpoint": 0.4392671833889577,
+        "maximum_endpoint": 1.2546002449678335,
+        "rmse_before": 0.06251719662498241,
+        "rmse_after": 0.0020465363579457167,
+        "independent_warp_max_abs": 2.2204460492503131E-16,
+        "valid_fraction": 0.9391741071428571,
+        "min_jacobian": 0.46402016153120351,
+        "nonpositive_jacobian_fraction": 0
+      }
+    }
+  ],
+  "nonlinear_2d": {
+    "evaluation_voxels": 4680,
+    "median_endpoint": 0.18566015558696555,
+    "p95_endpoint": 0.5020399087528985,
+    "maximum_endpoint": 0.94815215016718291,
+    "rmse_before": 0.063923881896627024,
+    "rmse_after": 0.0031891659288550939,
+    "independent_warp_max_abs": 2.2204460492503131E-16,
+    "valid_fraction": 0.9548688616071429,
+    "min_jacobian": 0.56034744267482384,
+    "nonpositive_jacobian_fraction": 0
+  },
+  "direct_matlab_field_max_difference": 0,
+  "feature_pair_preserves_source_intensities_exactly": true,
+  "contrast_only_no_true_motion": {
+    "median_spurious_displacement": 0.06765278156601412,
+    "p95_spurious_displacement": 2.5159890291600817,
+    "maximum_spurious_displacement": 3.0996657565888031,
+    "min_jacobian": 0.66428615654860834,
+    "nonpositive_fraction": 0
+  },
+  "structural_pair_motion": {
+    "evaluation_voxels": 4680,
+    "median_endpoint": 0.18566015558696555,
+    "p95_endpoint": 0.5020399087528985,
+    "maximum_endpoint": 0.94815215016718291,
+    "rmse_before": 0.071671973295649866,
+    "rmse_after": 0.0036691462445961852,
+    "independent_warp_max_abs": 2.2204460492503131E-16,
+    "valid_fraction": 0.9548688616071429,
+    "min_jacobian": 0.56034744267482384,
+    "nonpositive_jacobian_fraction": 0
+  },
+  "identity_3d_exact": true,
+  "translation_3d": {
+    "evaluation_voxels": 13105,
+    "median_endpoint": 0.090218104473695188,
+    "p95_endpoint": 0.3199661056645472,
+    "maximum_endpoint": 0.68159505822320865,
+    "rmse_before": 0.064121814726960061,
+    "rmse_after": 0.00103297318212416,
+    "independent_warp_max_abs": 0,
+    "valid_fraction": 0.9055524553571429,
+    "min_jacobian": 0.57297527491901157,
+    "nonpositive_jacobian_fraction": 0
+  },
+  "nonlinear_3d": {
+    "evaluation_voxels": 13105,
+    "median_endpoint": 0.11495331632622061,
+    "p95_endpoint": 0.39112144044446029,
+    "maximum_endpoint": 0.72804348772009841,
+    "rmse_before": 0.052529795275184595,
+    "rmse_after": 0.001699112357299555,
+    "independent_warp_max_abs": 0,
+    "valid_fraction": 0.92742745535714288,
+    "min_jacobian": 0.55499743825149417,
+    "nonpositive_jacobian_fraction": 0
+  },
+  "affine_jacobian_2d_abs_error": 5.440092820663267E-15,
+  "affine_jacobian_3d_abs_error": 2.6645352591003757E-15,
+  "analytic_folds_detected_2d_and_3d": true,
+  "analytic_3d_sampling_mask_exact": true,
+  "invalid_inputs_rejected": 5,
+  "status": "PASS: implementation/convention and declared synthetic recovery checks. Contrast-induced motion remains a measured limitation."
+}
