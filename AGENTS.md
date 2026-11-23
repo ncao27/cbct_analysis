@@ -26,7 +26,12 @@ These instructions carry forward the owner's playbook at
   code and reports separately. Existing tracked results remain tracked unless
   the owner requests that they be untracked; ignore rules alone do not untrack them.
 - The research goal is forward projection of healthy and lesion images, followed
-  by image-domain or projection-domain lesion insertion. Lesion location is not
-  currently the priority. The reference scripts have not yet been integrated
-  with the retained lesion/visualization helpers.
+  by image-domain or projection-domain lesion insertion for muscle metastases.
+  The owner identified the marked bilateral body-wall muscle strips in
+  `images/original_case_a/original_case_a_del_slice071.png` as intended targets;
+  preserve that annotated image. Earlier Case B insertion placement was
+  illustrative and is not an approved muscle location. Await the owner's
+  location instructions before changing or adding insertions in either case.
+  The reference scripts have not yet been integrated with the retained
+  lesion/visualization helpers.
 - Removed experiments remain available in Git history; see `docs/cleanup.md`.
