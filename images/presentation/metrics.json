@@ -260,8 +260,15 @@
         184
       ],
       "array_orientation": "All arrays in this presentation MAT use display orientation: row vertical, column horizontal.",
-      "primary_filter": "Corrected FBP at the original reference ramp bandwidth. This is not the old erroneous reconstruction.",
-      "optional_filter": "Grid-derived bandwidth comparison retained separately; smoothing can reduce lesion-signal fidelity.",
+      "primary_filter": "Grid-derived ramp bandwidth: matches the owner-selected Updated FBP: grid-bandwidth result and Projection insertion: grid bandwidth panels.",
+      "primary_source_fields": [
+        "healthy_reconstruction",
+        "projection_domain",
+        "matched_image_domain"
+      ],
+      "primary_array_field": "grid",
+      "primary_metrics_field": "grid_bandwidth",
+      "reference_filter_control": "Original reference-bandwidth arrays/metrics retained as numerical controls only; not rendered in the presentation figures.",
       "units": "Stored pixel values, not calibrated HU. Display only: assumed offset 8192 and window [-200,300].",
       "errors": "Insertion: projection reconstruction minus direct image replacement. Matched: projection reconstruction minus reconstructed image replacement. Incremental: (projection reconstruction - healthy reconstruction) - intended lesion delta.",
       "computation": "Numerical arrays reused unchanged; only layout and error summaries regenerated. No baseline correction, gain fitting, denoising or new insertion."
