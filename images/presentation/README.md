@@ -1,164 +1,187 @@
 # Presentation images — start here
 
-This folder collects the current presentation material in four sections.
-There are **27 curated PNGs**, plus the owner's pasted reference folder.
-The main reconstruction/insertion figures use the owner's selected
-**grid-bandwidth results**. Earlier result directories remain intact for provenance.
-Old reconstruction controls are excluded from the curated figures; the pasted
-reference folder is preserved exactly, including its original comparison panels.
+The current insertion figures are in **case_a_muscle** and **case_b_muscle**.
+Both use the owner's marked muscle regions, the same source lesion, and the
+selected grid-bandwidth reconstruction. Figure titles describe the images
+without comparing them with earlier artifact-heavy reconstructions.
 
 | Folder | Contents |
 | --- | --- |
-| [01_originals](01_originals/) | Clean Case A/B PV and DEL slices, the original lesion patch, and a separate copy of the owner's Case A muscle annotations |
-| [02_insertions](02_insertions/case_b_existing_placement/) | Case B's existing insertion, corrected reconstruction comparisons, error maps and lesion source/mask |
-| [03_registration](03_registration/) | Existing registration panels for both cases, including phase subtractions and local 3D results |
-| [04_projections](04_projections/case_b_del_slice071/) | Eight Case B projection profiles at 45-degree intervals, a combined overview and a sinogram |
+| [01_originals](01_originals/) | Clean Case A/B PV and DEL slices, the source lesion, and the earlier Case A annotation copy |
+| [Case A muscle insertion](02_insertions/case_a_muscle/) | Placement overview, healthy reconstruction, insertion comparisons, errors, and lesion source/mask |
+| [Case B muscle insertion](02_insertions/case_b_muscle/) | The same five panels for Case B |
+| [03_registration](03_registration/) | Existing audited registration panels for both cases |
+| [04_projections](04_projections/case_b_del_slice071/) | Eight Case B projection profiles at 45-degree intervals, overview, and sinogram |
 
-## Originals and muscle locations
+The old `02_insertions/case_b_existing_placement/` folder is retained as a
+historical experiment. Its location is not the current muscle target. The
+owner-pasted `02_insertions/direct_reference_case_b_del_slice071/` reference
+folder also remains untouched. Use the two **muscle** folders for presentations.
 
-- [Case A delayed slice 71 — clean original](01_originals/case_a_del_slice071.png)
-- [Case A delayed slice 71 — owner's muscle annotations](01_originals/case_a_del_slice071_muscle_annotations.png)
-- [Case A portal-venous slice 100](01_originals/case_a_pv_slice100.png)
-- [Case B delayed slice 71 — ready to annotate](01_originals/case_b_del_slice071.png)
-- [Case B portal-venous slice 91](01_originals/case_b_pv_slice091.png)
-- [Original segmented lesion: Case A S13 I137 DEL](01_originals/lesion_case_a_s13_i137_del.png)
+## Originals and target annotations
 
-The project targets **muscle metastases**. The owner identified the marked
-bilateral body-wall muscle strips in Case A as intended targets. Those markings
-are preserved, not treated as a generated segmentation. The original annotated
-file also remains unchanged in `images/original_case_a/`.
+- [Case A DEL slice 71 — clean](01_originals/case_a_del_slice071.png)
+- [Case B DEL slice 71 — clean](01_originals/case_b_del_slice071.png)
+- [Case A PV slice 100](01_originals/case_a_pv_slice100.png)
+- [Case B PV slice 91](01_originals/case_b_pv_slice091.png)
+- [Case A owner's annotated original](../original_case_a/original_case_a_del_slice071.png)
+- [Case B owner's annotated original](../original_case_a/original_case_b_del_slice071.png)
+- [Source lesion PNG](01_originals/lesion_case_a_s13_i137_del.png)
 
-**Location changes and new insertions are deferred at the owner's request.**
-Only Case B had an existing insertion experiment. Its placement remains
-illustrative and is not an approved muscle target. No Case A insertion was
-created and no Case B lesion was moved. Both await location instructions.
+The owner's annotated originals are preserved byte-for-byte. Reconstructions
+read the clean raw scans, never the drawn-on PNG pixels.
 
-## Insertion comparisons and errors
+## Muscle placement and lesion size
 
-Start with the selected grid-bandwidth figures:
+| Case | Selected muscle region, as viewed in the PNG | Geometric scale | Patch rows | Patch columns | Inserted mask pixels |
+| --- | --- | ---: | --- | --- | ---: |
+| A | Right side-wall strip | 95% | 230–247 | 439–457 | 215 |
+| B | Left posterior marked muscle | 100% | 353–370 | 232–250 | 246 |
 
-- [Healthy input, corrected reconstruction, and error](02_insertions/case_b_existing_placement/01_healthy_input_reconstruction_error.png)
-- [Image-domain/projection-domain insertion comparison](02_insertions/case_b_existing_placement/02_insertion_comparison.png)
-- [Insertion error maps](02_insertions/case_b_existing_placement/03_insertion_errors.png)
-- [Lesion source and mask, enlarged for slides](02_insertions/case_b_existing_placement/04_lesion_source_and_mask.png)
+Coordinates are MATLAB one-based display coordinates: row is vertical and
+column is horizontal. Patch ranges include background padding; only nonzero
+mask pixels replace healthy tissue. These are display-side descriptions,
+not patient-side labels inferred from unavailable DICOM orientation.
 
-The insertion comparison shows direct image replacement, projection insertion
-followed by FBP, and image replacement followed by the same projection/FBP
-pipeline. The bottom row zooms into the existing lesion location. No old
-artifact-heavy reconstruction appears as a comparison panel.
+Both use `S13_I137_DEL_19x18.raw` from the Case A lesion source directory.
+The source is 18 rows by 19 columns, with 246 nonzero pixels. Its original
+file remains unchanged. The original lesion fits Case B without resampling.
+For the selected Case A interior region, no integer translation contained the
+whole native mask; 95% was the first fitting scale when testing 100%, 95%, ...
+in descending order. Both final masks are 100% contained in their placement ROIs.
 
-The primary figures now use exactly the numerical arrays behind the owner's
-chosen top-right panels in `02_insertions/direct_reference_case_b_del_slice071/`:
-`01_reconstruction.png` ("Updated FBP: grid-bandwidth result") and
-`02_lesion_insertion.png` ("Projection insertion: grid bandwidth"). The fields
-are `healthy_reconstruction`, `projection_domain`, and `matched_image_domain`.
-All main error panels use these same grid-bandwidth arrays. No new denoising,
-image correction, or parameter fitting was performed.
+Case A uses uniform scaling in both directions, with no rotation or cropping.
+Bilinear antialiasing resamples the lesion intensities; normalization by the
+resampled foreground mask excludes zero padding from intensity averages.
+The output mask uses nearest-neighbor sampling. The small scale change still
+has an 18-by-19 padded output matrix because dimensions round upward; its
+foreground mask is smaller. Source spacing is unknown, so the scale describes
+pixel geometry, not a verified physical tumor size.
 
-The former default selected the wider reference bandwidth and displayed more
-ringing. Those previous figures and the duplicate optional-grid folder are
-preserved outside this presentation set in
-[the prior-output archive](../presentation_archive/before_grid_selection/).
-The exporter now produces only the selected grid-bandwidth comparison set.
+The cyan outlines in the placement panels are manually selected interior
+placement regions informed by the owner's marks and the clean slices. They
+are not independent anatomical segmentations. Orange outlines show the actual
+inserted masks. Containment checks validate placement within these chosen ROIs.
 
-| RMSE, stored units | Selected grid bandwidth |
-| --- | ---: |
-| Healthy reconstruction, all pixels | 64.85631 |
-| Projection insertion vs direct replacement, lesion mask | 15.33304 |
-| Reconstructed lesion change vs intended change, lesion mask | 16.23050 |
+## Figures in each muscle folder
 
-These remain measured errors of the chosen result; a cleaner CT display does
-not imply zero pixel error. The original bandwidth controls remain in the
-numerical data and historical validation report for reproducibility.
+| File | Panels |
+| --- | --- |
+| `00_muscle_placement.png` | Full healthy image and target, muscle close-up before insertion, direct insertion close-up |
+| `01_healthy_input_reconstruction_error.png` | Input image, reconstructed image, signed reconstruction error |
+| `02_insertion_comparison.png` | Direct image replacement, projection insertion + FBP, image replacement + FBP; full images and lesion details |
+| `03_insertion_errors.png` | Projection reconstruction minus direct insertion, its lesion detail, incremental lesion error, matched-method residual |
+| `04_lesion_source_and_mask.png` | Source lesion, patch used for this case, insertion mask |
 
-Errors have distinct meanings. Projection reconstruction minus direct image
-replacement includes reconstruction error. Comparing the two methods after
-matched reconstruction tests numerical equivalence: the maximum difference is
-below 1e-6 stored units for both bandwidths. The incremental lesion error is
-`(inserted reconstruction - healthy reconstruction) - intended lesion change`;
-this is a diagnostic difference, not a correction applied to an image.
+Quick links: [Case A comparison](02_insertions/case_a_muscle/02_insertion_comparison.png),
+[Case B comparison](02_insertions/case_b_muscle/02_insertion_comparison.png),
+[Case A placement](02_insertions/case_a_muscle/00_muscle_placement.png),
+[Case B placement](02_insertions/case_b_muscle/00_muscle_placement.png).
 
-The arrays and signed pixel errors are in
-`02_insertions/case_b_existing_placement/arrays.mat`, in display orientation
-(row vertical, column horizontal). Use its `grid` structure for the displayed
-results. [metrics.json](metrics.json) identifies `grid_bandwidth` as the selected
-metrics; reference-bandwidth metrics are retained as controls. All insertion arrays were reused from the
-[corrected numerical validation](../direct_reference_case_b_del_slice071/README.md);
-only layouts and summaries changed.
+## Computation and error interpretation
 
-## Registration for both cases
+For healthy image `H`, absolute lesion values `L`, and lesion mask `M`, the
+replacement difference is `delta = M .* (L - H)`. Direct image insertion is
+`I = H + delta`. Healthy pixels outside the mask stay exactly unchanged.
+Within each case, both methods use exactly the same patch, mask, and delta.
 
-- [Case A main comparison](03_registration/case_a/01_registration_comparison.png)
-- [Case A phase subtractions](03_registration/case_a/02_phase_subtractions.png)
-- [Case A deformation checks](03_registration/case_a/03_deformation_checks.png)
-- [Case A local 3D slab](03_registration/case_a/04_local_slab.png)
-- [Case B main comparison](03_registration/case_b/01_registration_comparison.png)
-- [Case B phase subtractions](03_registration/case_b/02_phase_subtractions.png)
-- [Case B local slab and known-motion control](03_registration/case_b/03_local_slab_and_motion_control.png)
+With forward projector `F` and filtered backprojector `R`:
 
-These are byte-for-byte copies of the existing panels. Case B uses its
-previously prepared [-200,300] display-window previews. The algorithm audit
-found no implementation defect and did not modify `demons_iodine_registration.m`,
-so no Case B correction was necessary. The audit still found sensitivity to
-contrast-only changes; improved alignment does not establish anatomical truth.
-Both PV and DEL are post-contrast, and the 3D examples are local slabs with
-unverified DICOM spatial correspondence. Phase subtraction includes real
-contrast differences. Details remain in the
-[Case A/audit report](../registration_case_a_del_to_pv/README.md) and
+- Projection-domain reconstruction: `P = R(F(H) + F(delta))`.
+- Matched image-domain reconstruction: `C = R(F(I))`, with `F(I)` computed independently.
+- Direct replacement: `I`, without projection/reconstruction.
+
+The forward model is the previously validated cubic sampled-ray integration
+based on the professor's reference, with four exterior zero samples and bounded
+midpoint integration. The FBP uses the previously validated normalized detector
+interpolation and complete filtered-convolution domain. The ramp cutoff is
+`SID/(2*dx) = 480 cycles/radian`, where `dx = 400/512 mm`. This is the same
+**grid-derived bandwidth** selected in the owner's reference panels. Scanner
+geometry remains 2000 views, 2480 physical detector elements, 0.35 mm detector
+pitch, 750 mm SID, 1200 mm SDD, and 400 mm FOV.
+
+Case A's healthy image was freshly projected and reconstructed. Case B's healthy
+projections and selected grid-bandwidth reconstruction were reused after exact
+raw-slice equality checking. The canonical arrays match the owner's pasted
+reference file byte-for-byte. Both new lesion deltas and both combined image
+inputs were freshly projected, followed by fresh insertion reconstructions.
+The validated numerical helper bodies are reused directly; `li_fbp/` is not edited.
+
+No baseline correction, source-error subtraction, fitted gain/offset, or
+post-reconstruction denoising is applied. The healthy reconstruction is used
+only as a diagnostic reference for measuring the reconstructed lesion change.
+
+| Error, in stored pixel units | Case A | Case B |
+| --- | ---: | ---: |
+| Healthy reconstruction RMSE, all pixels | 65.16995 | 64.85631 |
+| Healthy reconstruction RMSE, central radius 150 mm | 4.28997 | 4.56963 |
+| Projection reconstruction minus direct insertion RMSE, lesion mask | 6.17437 | 3.57958 |
+| Incremental lesion error RMSE, lesion mask | 4.55806 | 3.22202 |
+| Maximum absolute difference after matched reconstruction, all pixels | 4.55e-11 | 5.46e-11 |
+
+`P - I` includes reconstruction error; `P - C` tests agreement between the two
+insertion routes after the same reconstruction. Their near machine-precision
+agreement does not mean reconstruction is identical to the input. The
+incremental diagnostic is `(P - R(F(H))) - delta`; it is not used to modify any
+reconstruction. All-pixel errors include image boundaries and exterior regions;
+local and central-region errors are reported separately rather than hidden.
+Error-map color limits are fixed for comparison and can saturate; the saved
+arrays and metrics contain the full, unclipped errors.
+
+Additional checks passed: forward-projection linearity (relative L2 below
+4e-17), FBP additivity (maximum absolute residual below 7.3e-11), unchanged pixels
+outside the insertion mask, exact replacement values, finite arrays, and finer
+ray-integration checks at 17 angles (relative L2 below 1.7e-7). Full aggregate
+statistics, source hashes, placement coordinates, scale attempts, and checks
+are in [metrics.json](metrics.json).
+
+Each case's local `arrays.mat` contains the clean input, direct insertion,
+lesion patch/mask/delta, placement ROI, all four sinograms, reconstructions,
+signed pixel errors, and numerical helper snapshots. All image/mask arrays use
+display orientation. The `grid` structure holds the displayed reconstructions
+and error maps; sinograms use views by detector elements.
+
+## Registration and projection figures
+
+Registration outputs were not changed for the muscle-insertion task:
+[Case A](03_registration/case_a/) and [Case B](03_registration/case_b/).
+The earlier audit found no implementation defect requiring a Case B rerun.
+Contrast sensitivity remains a limitation; PV and DEL are both post-contrast,
+and local slab spatial correspondence is not verified from DICOM metadata.
+See the [Case A/audit report](../registration_case_a_del_to_pv/README.md) and
 [Case B report](../registration_case_b_del_to_pv/README.md).
 
-## Projections every 45 degrees
+The [eight-angle overview](04_projections/case_b_del_slice071/00_eight_angles.png)
+and [sinogram](04_projections/case_b_del_slice071/09_sinogram.png) are unchanged.
+Individual profiles cover 0, 45, 90, 135, 180, 225, 270, and 315 degrees. This is a
+2D fan-beam slice model: each angle produces a 1D detector profile, not a 2D
+radiograph. Units are stored pixel units times mm. The profiles previously
+matched the corresponding full-sinogram rows exactly.
 
-Open the [eight-angle overview](04_projections/case_b_del_slice071/00_eight_angles.png)
-or the [full sinogram](04_projections/case_b_del_slice071/09_sinogram.png).
-Individual files are `projection_000deg.png`, `projection_045deg.png`,
-`projection_090deg.png`, `projection_135deg.png`, `projection_180deg.png`,
-`projection_225deg.png`, `projection_270deg.png`, and `projection_315deg.png`.
+## Display, privacy, and reproduction
 
-The existing model is a **2D slice fan-beam projector**, so each angle produces
-a 1D detector profile, not a 2D detector radiograph. These eight profiles were
-freshly computed from the original Case B DEL71 image with the validated cubic
-sampled-ray projector. They match the saved validated projections exactly
-(maximum difference 0). They are views 1, 251, ..., 1751 of the unchanged
-2000-view geometry. A 360-degree profile would duplicate 0 degrees.
+CT displays use the uniform assumed shift `stored - 8192` and window
+`[-200,300]`. This is **not confirmed HU calibration**; numerical projections,
+reconstructions, and errors retain stored units. Raw decoding remains the
+previously inferred big-endian uint16. Display scaling does not change arrays.
 
-All profile plots share the same axes and scale. Projection units are stored
-pixel units times mm, without an invented offset, fitted gain, or baseline
-subtraction. The sinogram reuses the saved complete 2000-view result and marks
-the eight requested rows. `profiles.mat` stores the new eight profiles, detector
-angles, view indices, geometry, and the projector helper snapshot.
+Original research inputs/results, owner annotations, `li_fbp/`, and C++/CUDA
+kernels are preserved. PNGs, masks, sinograms, and MAT outputs stay local and
+Git-ignored; only reproduction code and aggregate reports are committed.
 
-## Display, preservation and reproduction
-
-CT previews use the assumed display shift `stored - 8192` with window
-`[-200,300]`; this is **not confirmed HU calibration**. The clean patient PNGs
-are native 512 x 512, with no registration or inserted lesions. The lesion PNG
-is 19 columns x 18 rows, with unknown physical pixel spacing. PNGs are display
-previews; numerical values remain in the original raw/MAT data.
-
-The original validated reconstruction and registration data were not overwritten.
-The owner's pasted reference arrays match the canonical validated arrays
-byte-for-byte. The updated main images and signed errors were checked for exact
-numerical equality against that pasted source, then visually inspected.
-The previous main figures/arrays and duplicate optional figures were archived
-with verified unchanged bytes. All curated PNGs and MAT outputs, the archive,
-and the image/array files in the pasted reference folder remain Git-ignored.
-Code and aggregate reports
-are committed separately; patient images/arrays are not committed or pushed.
-
-To reproduce from the repository root in MATLAB R2023b with Image Processing
-Toolbox, using the existing local raw scans and validated MAT files:
+From the repository root, using MATLAB R2023b with Image Processing Toolbox
+and the existing local raw scans and validated reference arrays:
 
 ```matlab
 addpath('images/presentation');
-prepare_originals_registration;
-prepare_reconstruction_projections('reconstruction');
-prepare_reconstruction_projections('projections');
-prepare_reconstruction_projections('metrics');
+insert_muscle_lesions('compute');       % Both cases: placement, projections, FBP, figures
+insert_muscle_lesions('metrics');       % Update the aggregate report
 ```
 
-These commands regenerate the presentation copies only. They do not change or
-add insertion locations. PNG pixels were checked against source inputs, copied
-figures were checked byte-for-byte, corrected error summaries were checked
-against the prior results, and the new layouts/projection plots were visually
-reviewed.
+Use `insert_muscle_lesions('compute','a')` or `'b'` for one case.
+`insert_muscle_lesions('placement')` exports only fit previews.
+`insert_muscle_lesions('figures')` regenerates figures from saved arrays without
+recomputing or modifying numerical data. The existing entry point
+`prepare_reconstruction_projections('reconstruction')` now computes both muscle
+cases; its `'figures'` and `'metrics'` stages route to the same current workflow.
+Its `'projections'` stage retains the eight-angle exporter.
