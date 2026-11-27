@@ -159,8 +159,17 @@ and error maps; sinograms use views by detector elements.
 
 ## Registration and projection figures
 
-Registration outputs were not changed for the muscle-insertion task:
-[Case A](03_registration/case_a/) and [Case B](03_registration/case_b/).
+All seven registration presentation figures in [Case A](03_registration/case_a/)
+and [Case B](03_registration/case_b/) now have transparent figure backgrounds
+and white titles/colorbar labels for dark slides. Image panels remain opaque,
+including black support for invalid samples. Layouts, display windows, overlays,
+and numerical results are retained from the saved registration exports.
+The original source figures and arrays remain byte-identical; prior presentation
+PNGs are preserved in the local
+[white-background archive](../presentation_archive/registration_white_background_20261127/).
+All seven alpha channels and dark-background previews were checked. MATLAB R2023b
+emitted colorbar listener warnings while laying out two figures; export completed,
+compositing assertions passed, and their colorbars were visually verified.
 The earlier audit found no implementation defect requiring a Case B rerun.
 Contrast sensitivity remains a limitation; PV and DEL are both post-contrast,
 and local slab spatial correspondence is not verified from DICOM metadata.
@@ -205,6 +214,7 @@ and the existing local raw scans and validated reference arrays:
 
 ```matlab
 addpath('images/presentation');
+prepare_originals_registration('registration'); % Transparent registration figures from saved arrays
 insert_muscle_lesions('compute');       % Both cases: placement, projections, FBP, figures
 insert_muscle_lesions('metrics');       % Update the aggregate report
 ```
