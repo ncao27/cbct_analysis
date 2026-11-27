@@ -176,6 +176,21 @@ matched the corresponding full-sinogram rows exactly.
 
 ## Display, privacy, and reproduction
 
+All five PNG figures in each muscle folder have transparent figure backgrounds
+and white titles, annotations, and colorbar labels for dark slides. Image panels,
+including black CT backgrounds, white anatomy, masks, and error maps, stay opaque.
+The comparison retains its two-column layout. The previous white-background
+figures are preserved in the local
+[white-background archive](../presentation_archive/muscle_figures_white_background_20261126/).
+
+The exporter renders a fixed canvas against black and white to recover alpha
+coverage with antialiased text, then writes a PNG alpha channel. This avoids the
+[raster transparency limitation of MATLAB exportgraphics](https://www.mathworks.com/help/matlab/creating_plots/saving-your-work.html).
+Both background composites are checked before saving, and saved alpha is verified
+on readback. All ten figures were inspected on dark/checkerboard previews; saved
+numerical arrays and placement files remain byte-identical. This is a figure
+export change only; numerical metrics retain their original computation hashes.
+
 CT displays use the uniform assumed shift `stored - 8192` and window
 `[-200,300]`. This is **not confirmed HU calibration**; numerical projections,
 reconstructions, and errors retain stored units. Raw decoding remains the
