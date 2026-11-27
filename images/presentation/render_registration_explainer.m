@@ -22,30 +22,26 @@ accent=[.40 .84 .94];muted=[.77 .80 .86];
 f=canvas();
 label(f,[.04 .925 .92 .055],'Image registration workflow',29,'w','bold');
 label(f,[.04 .875 .92 .037], ...
- 'Keep one scan fixed. Align the moving scan globally when needed, then refine it locally.',16,muted);
+ 'Translation aligns overall position; demons refines local shape while the reference stays fixed.',16,muted);
 legendLabels(f,.831);
 x=[.04 .3635 .687];w=.273;
-headings={'1  Before alignment','2  Global alignment','3  Local refinement (demons)'};
-descriptions={{'Select the fixed and moving scans.', ...
- 'Compare corresponding anatomy.'}, ...
- {'Align overall position when needed.', ...
- 'Keep the reference image fixed.'}, ...
- {'Estimate smooth local displacements.', ...
- 'Warp the moving scan to the reference.'}};
+headings={'1  Before alignment','2  Translation','3  Demons registration'};
+descriptions={'Fixed reference + moving scan', ...
+ 'Shift the whole image together', ...
+ 'Apply smooth, locally varying displacements'};
 moving={a.moving,a.two.initial,a.two.registered};
 for k=1:3
  label(f,[x(k) .781 w .036],headings{k},18,'w','bold');
  imagePanel(f,[x(k) .286 w w*16/9],overlayRGB(a.fixed,moving{k}));
- label(f,[x(k) .169 w .09],descriptions{k},16,muted);
+ label(f,[x(k) .232 w .035],descriptions{k},15,muted);
+ motionDiagram(f,[x(k) .064 w .145],k,accent);
 end
 for xx=[.323 .6465]
  annotation(f,'arrow',[xx xx+.027],[.53 .53], ...
   'Color',accent,'LineWidth',2,'HeadLength',9,'HeadWidth',9);
 end
-label(f,[.04 .078 .92 .04], ...
- 'Review alignment using anatomical landmarks and overlays.',18,'w','bold');
-label(f,[.04 .031 .92 .03], ...
- 'Illustrative CT example | Residual color can reflect contrast differences as well as misalignment.',12,muted);
+label(f,[.04 .019 .92 .025], ...
+ 'Motion diagrams are schematic. CT overlays illustrate the registration stages.',11,muted);
 exportFigure(f,fullfile(out,'01_registration_workflow'),3);
 if strcmp(stage,'workflow')
  after=cellfun(@fileHash,sources,'UniformOutput',false);
@@ -113,6 +109,43 @@ label(f,[.59 y .37 .028],'Gray/white: similar displayed intensities',12,[.77 .80
 end
 function imagePanel(f,box,rgb)
 ax=axes(f,'Position',box);image(ax,rgb);axis(ax,'image');axis(ax,'off');
+end
+function motionDiagram(f,box,stage,accent)
+% Explanatory drawings only: these are not patient displacement fields.
+ax=axes(f,'Position',box,'Color','none');hold(ax,'on');
+xlim(ax,[0 1]);ylim(ax,[0 1]);axis(ax,'off');
+if stage==1
+ t=linspace(0,2*pi,150);
+ x=.43+.26*cos(t);y=.50+.32*sin(t);
+ plot(ax,x,y,'Color',[.2 1 .2],'LineWidth',2.5);
+ plot(ax,x+.14,y+.08,'Color',[1 .35 1],'LineWidth',2.5);
+else
+ [x,y]=meshgrid(linspace(.12,.80,5),linspace(.20,.80,3));
+ if stage==2
+  dx=.10*ones(size(x));dy=zeros(size(y));
+ else
+  dx=.10*cos(pi*y).*sin(pi*x);
+  dy=.12*sin(2*pi*x).*sin(pi*y);
+ end
+ % Thin grid exposes shape preservation versus smooth deformation.
+ for v=linspace(.12,.80,5)
+  xx=v*ones(1,100);yy=linspace(.20,.80,100);
+  if stage==3
+   xw=xx+.10*cos(pi*yy).*sin(pi*xx);
+   yw=yy+.12*sin(2*pi*xx).*sin(pi*yy);
+  else,xw=xx;yw=yy;end
+  plot(ax,xw,yw,'Color',[.40 .45 .53],'LineWidth',1);
+ end
+ for v=linspace(.20,.80,3)
+  xx=linspace(.12,.80,100);yy=v*ones(1,100);
+  if stage==3
+   xw=xx+.10*cos(pi*yy).*sin(pi*xx);
+   yw=yy+.12*sin(2*pi*xx).*sin(pi*yy);
+  else,xw=xx;yw=yy;end
+  plot(ax,xw,yw,'Color',[.40 .45 .53],'LineWidth',1);
+ end
+ quiver(ax,x,y,dx,dy,0,'Color',accent,'LineWidth',2,'MaxHeadSize',.8);
+end
 end
 function rgb=overlayRGB(fixed,moving)
 % Same display mapping as the existing scientific registration figures.
