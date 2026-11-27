@@ -1,0 +1,290 @@
+{
+  "scope": "Case A DEL slice 71 detail crop. Diagnostic controls only; presentation, physical geometry, and inputs preserved.",
+  "inspection": {
+    "crop_rows": [
+      210,
+      267
+    ],
+    "crop_columns": [
+      420,
+      476
+    ],
+    "insertion_crop": {
+      "pixels": 3306,
+      "rmse": 5.5844024111484982,
+      "mae": 4.2612783590710475,
+      "bias": -0.0049781425862869266,
+      "max_absolute": 28.369899354255722
+    },
+    "healthy_crop": {
+      "pixels": 3306,
+      "rmse": 5.518192706416909,
+      "mae": 4.2118144000970714,
+      "bias": -0.0048523661150385406,
+      "max_absolute": 28.462888770212885
+    },
+    "insertion_lesion": {
+      "pixels": 215,
+      "rmse": 5.0611509414636595,
+      "mae": 4.0820696613500163,
+      "bias": -0.27170807386280293,
+      "max_absolute": 19.737546765596562
+    },
+    "healthy_lesion": {
+      "pixels": 215,
+      "rmse": 4.3240004866885693,
+      "mae": 3.6208991019364816,
+      "bias": 0.023001847329409388,
+      "max_absolute": 11.019450017838608
+    },
+    "incremental_lesion": {
+      "pixels": 215,
+      "rmse": 3.1834599014855818,
+      "mae": 2.14524736842116,
+      "bias": -0.29470992119221234,
+      "max_absolute": 16.7124586887212
+    },
+    "incremental_outside_lesion": {
+      "pixels": 3091,
+      "rmse": 0.63269873497160134,
+      "mae": 0.17257503987264292,
+      "bias": 0.020364547409375117,
+      "max_absolute": 12.147234943429794
+    },
+    "healthy_insertion_error_correlation_outside": 0.99364810183496,
+    "healthy_insertion_error_correlation_all": 0.98330457978693453,
+    "crop_error_column_profile": {
+      "column_mean_rms": 0.96772647133882639,
+      "column_mean_peak_to_peak": 4.5044940090626593,
+      "dominant_cycles_per_pixel": 0.47368421052631576,
+      "dominant_period_pixels": 2.1111111111111112
+    },
+    "healthy_error_column_profile": {
+      "column_mean_rms": 0.94126503112085036,
+      "column_mean_peak_to_peak": 4.4906600524720552,
+      "dominant_cycles_per_pixel": 0.49122807017543857,
+      "dominant_period_pixels": 2.0357142857142856
+    },
+    "input_range": [
+      0,
+      10526
+    ],
+    "input_boundary_range": [
+      0,
+      8569
+    ],
+    "right_boundary_at_detail_rows": {
+      "minimum": 7175,
+      "median": 7190.5,
+      "maximum": 7347
+    },
+    "detector_edge_max_absolute": 42.018984117941038,
+    "detector_edge_nonzero_fraction": 0.043,
+    "saved_checks": {
+      "unmodified_outside_mask": true,
+      "identical_replacement_values": true,
+      "placement_containment": false,
+      "native_lesion_preserved": false,
+      "projection_linearity_relative_l2": 3.4435623051128579E-17,
+      "fbp_additivity_max_absolute": 7.1665610945625957E-11,
+      "matched_methods_max_absolute": 3.637978807091713E-11,
+      "healthy_finer_integration_relative_l2": 1.6118876481770392E-7
+    }
+  },
+  "controls": {
+    "current": {
+      "crop": {
+        "pixels": 3306,
+        "rmse": 5.5844024111483037,
+        "mae": 4.261278359070265,
+        "bias": -0.0049781425481032794,
+        "max_absolute": 28.369899354275731
+      },
+      "lesion": {
+        "pixels": 215,
+        "rmse": 5.0611509414621088,
+        "mae": 4.0820696613514205,
+        "bias": -0.27170807382633855,
+        "max_absolute": 19.737546765541992
+      },
+      "column_profile": {
+        "column_mean_rms": 0.96772647133830092,
+        "column_mean_peak_to_peak": 4.5044940090578605,
+        "dominant_cycles_per_pixel": 0.47368421052631576,
+        "dominant_period_pixels": 2.1111111111111112
+      }
+    },
+    "native": {
+      "crop": {
+        "pixels": 3306,
+        "rmse": 19.91023834369145,
+        "mae": 15.490994430965779,
+        "bias": 0.00025269143294870915,
+        "max_absolute": 74.425611166461749
+      },
+      "lesion": {
+        "pixels": 215,
+        "rmse": 19.06715432448021,
+        "mae": 15.558769927154479,
+        "bias": -0.59386833208458445,
+        "max_absolute": 51.877582561210147
+      },
+      "column_profile": {
+        "column_mean_rms": 0.69912839592832077,
+        "column_mean_peak_to_peak": 4.4178987544429562,
+        "dominant_cycles_per_pixel": 0.49122807017543857,
+        "dominant_period_pixels": 2.0357142857142856
+      }
+    },
+    "hann": {
+      "crop": {
+        "pixels": 3306,
+        "rmse": 19.810512618864276,
+        "mae": 10.95045126170603,
+        "bias": -0.15379961607414303,
+        "max_absolute": 121.96858637307741
+      },
+      "lesion": {
+        "pixels": 215,
+        "rmse": 9.1363188234729247,
+        "mae": 5.8904727617356443,
+        "bias": -2.0241663126571652,
+        "max_absolute": 46.048839638478967
+      },
+      "column_profile": {
+        "column_mean_rms": 3.5520302041789407,
+        "column_mean_peak_to_peak": 19.833776522477397,
+        "dominant_cycles_per_pixel": 0.08771929824561403,
+        "dominant_period_pixels": 11.4
+      }
+    },
+    "cubic": {
+      "crop": {
+        "pixels": 3306,
+        "rmse": 5.6081958864385024,
+        "mae": 4.3141257188335862,
+        "bias": -0.002226162643592391,
+        "max_absolute": 27.028453290170546
+      },
+      "lesion": {
+        "pixels": 215,
+        "rmse": 5.1948467123811533,
+        "mae": 4.2595950630280512,
+        "bias": -0.20166859413118293,
+        "max_absolute": 19.221571767859132
+      },
+      "column_profile": {
+        "column_mean_rms": 0.97335974284395232,
+        "column_mean_peak_to_peak": 4.5772968955227729,
+        "dominant_cycles_per_pixel": 0.47368421052631576,
+        "dominant_period_pixels": 2.1111111111111112
+      }
+    }
+  },
+  "synthetic": {
+    "unit_error": {
+      "pixels": 3306,
+      "rmse": 0.00088263470382625745,
+      "mae": 0.000709614540907185,
+      "bias": 0.00055047921384224153,
+      "max_absolute": 0.0027130218945889961
+    },
+    "unit_hann_error": {
+      "pixels": 3306,
+      "rmse": 0.00055352408210559468,
+      "mae": 0.00055104537222101758,
+      "bias": 0.00055104537222101758,
+      "max_absolute": 0.00069678260512695545
+    },
+    "healthy_unit_error_correlation": 0.81900289618965061,
+    "insertion_unit_error_correlation": 0.80958574465464128,
+    "unit_column_profile": {
+      "column_mean_rms": 0.00014843499953819206,
+      "column_mean_peak_to_peak": 0.00056333356957228512,
+      "dominant_cycles_per_pixel": 0.49122807017543857,
+      "dominant_period_pixels": 2.0357142857142856
+    }
+  },
+  "angles": {
+    "views1000": {
+      "pixels": 3306,
+      "rmse": 21.008113918120554,
+      "mae": 16.970021387839864,
+      "bias": 0.0035885203558310664,
+      "max_absolute": 68.34319133198278
+    },
+    "views2000": {
+      "pixels": 3306,
+      "rmse": 5.5844024111484982,
+      "mae": 4.2612783590710475,
+      "bias": -0.0049781425862869266,
+      "max_absolute": 28.369899354255722
+    },
+    "views4000": {
+      "pixels": 3306,
+      "rmse": 5.5839277669897305,
+      "mae": 4.2598157453884244,
+      "bias": -0.0054285392190649324,
+      "max_absolute": 28.121142555831284
+    },
+    "change2000to4000": {
+      "pixels": 3306,
+      "rmse": 0.17549832468053916,
+      "mae": 0.1363234235953529,
+      "bias": -0.00045039663277800603,
+      "max_absolute": 0.82531629278219043
+    },
+    "profile4000": {
+      "column_mean_rms": 0.97022926382709163,
+      "column_mean_peak_to_peak": 4.4814938780219755,
+      "dominant_cycles_per_pixel": 0.47368421052631576,
+      "dominant_period_pixels": 2.1111111111111112
+    }
+  },
+  "edges": {
+    "patient_change": {
+      "pixels": 3306,
+      "rmse": 6.3612341121533255E-7,
+      "mae": 4.8855135505098875E-7,
+      "bias": -2.9372230788927847E-7,
+      "max_absolute": 2.8467129595810547E-6
+    },
+    "patient_error": {
+      "pixels": 3306,
+      "rmse": 5.584402414856581,
+      "mae": 4.2612783713896425,
+      "bias": -0.0049784363085948156,
+      "max_absolute": 28.369899002957936
+    },
+    "unit_change": {
+      "pixels": 3306,
+      "rmse": 0.00058148333166117676,
+      "mae": 0.00055190810998642561,
+      "bias": -0.00055190810998642561,
+      "max_absolute": 0.00093190022327549471
+    },
+    "unit_error": {
+      "pixels": 3306,
+      "rmse": 0.00063387202744475822,
+      "mae": 0.000486959435474758,
+      "bias": -1.4288961441840636E-6,
+      "max_absolute": 0.0021398164821990751
+    },
+    "unit_correlation_with_healthy_error": 0.84466432317791207,
+    "extra_detector_rays": 256,
+    "physical_detectors_unchanged": 2480
+  },
+  "reproduction_check": {
+    "reproduction_max": 1.0186340659856796E-10
+  },
+  "units": "Stored pixel units, except the unit-square control (dimensionless). Not calibrated HU.",
+  "control_limits": "Hann/native bandwidth, PCHIP interpolation, 1000/4000 views, and extra simulated detector rays are diagnostic variations, not adopted changes.",
+  "crop_display_rows": [
+    210,
+    267
+  ],
+  "crop_display_columns": [
+    420,
+    476
+  ]
+}
