@@ -1,6 +1,6 @@
 function render_registration_explainer(stage)
 % Presentation figures from saved registration arrays; no registration rerun.
-% Outputs are local, ignored 16:9 PNGs, with transparent and dark backgrounds.
+% Local, ignored PNGs: 2:1 workflow and 16:9 comparison, transparent/dark pairs.
 if nargin<1,stage='all';end
 assert(any(strcmp(stage,{'all','workflow'})));
 here=fileparts(mfilename('fullpath'));root=fileparts(fileparts(here));
@@ -19,7 +19,7 @@ assert(all(isfinite([ea eb])) && all([ea eb]>0));
 accent=[.40 .84 .94];muted=[.77 .80 .86];
 
 % General workflow illustrated by actual Case A overlays; no case metrics.
-f=canvas();
+f=canvas(18);
 label(f,[.04 .925 .92 .055],'Image registration workflow',29,'w','bold');
 label(f,[.04 .875 .92 .037], ...
  'Translation aligns overall position; demons refines local shape while the reference stays fixed.',16,muted);
@@ -32,7 +32,9 @@ descriptions={'Fixed reference + moving scan', ...
 moving={a.moving,a.two.initial,a.two.registered};
 for k=1:3
  label(f,[x(k) .781 w .036],headings{k},18,'w','bold');
- imagePanel(f,[x(k) .286 w w*16/9],overlayRGB(a.fixed,moving{k}));
+ % Keep each CT panel square while widening the surrounding canvas.
+ imageWidth=w*16/18;
+ imagePanel(f,[x(k)+(w-imageWidth)/2 .286 imageWidth w*16/9],overlayRGB(a.fixed,moving{k}));
  label(f,[x(k) .232 w .035],descriptions{k},15,muted);
  motionDiagram(f,[x(k) .064 w .145],k,accent);
 end
@@ -91,10 +93,11 @@ fprintf('PASS: 2 presentation figures, transparent/dark pairs, preserved source 
 fprintf('Case A: %.5f -> %.5f -> %.5f px; Case B: %.5f -> %.5f px.\n',ea,eb);
 end
 
-function f=canvas()
-f=figure('Visible','off','Color','k','Position',[50 50 1600 900], ...
- 'InvertHardcopy','off','PaperUnits','inches','PaperPosition',[0 0 16 9], ...
- 'PaperSize',[16 9]);
+function f=canvas(width)
+if nargin<1,width=16;end
+f=figure('Visible','off','Color','k','Position',[50 50 width*100 900], ...
+ 'InvertHardcopy','off','PaperUnits','inches','PaperPosition',[0 0 width 9], ...
+ 'PaperSize',[width 9]);
 end
 function label(f,box,value,sz,color,weight)
 if nargin<7,weight='normal';end
@@ -156,13 +159,14 @@ rgb=cat(3,m,g,m);
 end
 function exportFigure(f,target,nImages)
 assert(numel(findall(f,'Type','image'))==nImages);
+pixels=round(f.PaperPosition(3:4)*200);
 drawnow;
 cache=tempname(fileparts(target));mkdir(cache);guard=onCleanup(@()removeCache(cache));
 blackPath=fullfile(cache,'black.png');whitePath=fullfile(cache,'white.png');
 set(f,'Color','k');print(f,blackPath,'-dpng','-r200');
 set(f,'Color','w');print(f,whitePath,'-dpng','-r200');close(f);
 black=im2double(imread(blackPath));white=im2double(imread(whitePath));
-assert(isequal(size(black),size(white)) && isequal(size(black),[1800 3200 3]));
+assert(isequal(size(black),size(white)) && isequal(size(black),[pixels(2) pixels(1) 3]));
 coverage=max(0,min(1,1-median(white-black,3)));
 rgb=max(0,min(1,black./max(coverage,1/255)));
 assert(max(abs(rgb.*coverage-black),[],'all')<=2/255);
@@ -175,9 +179,9 @@ bg=reshape([.035 .045 .07],1,1,3);
 dark=im2double(saved).*im2double(savedAlpha)+bg.*(1-im2double(savedAlpha));
 imwrite(dark,[target '_dark.png']);
 qa=fullfile(fileparts(target),'qa');if ~isfolder(qa),mkdir(qa);end
-[~,name]=fileparts(target);imwrite(imresize(dark,[900 1600]),fullfile(qa,[name '.png']));
+[~,name]=fileparts(target);imwrite(imresize(dark,[NaN 1600]),fullfile(qa,[name '.png']));
 clear guard
-fprintf('Saved %s.png (3200 x 1800, RGBA), plus dark background version.\n',target);
+fprintf('Saved %s.png (%d x %d, RGBA), plus dark background version.\n',target,pixels(1),pixels(2));
 end
 function hash=fileHash(path)
 fid=fopen(path,'rb');assert(fid>=0);guard=onCleanup(@()fclose(fid));
