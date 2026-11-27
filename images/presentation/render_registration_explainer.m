@@ -1,6 +1,8 @@
-function render_registration_explainer()
+function render_registration_explainer(stage)
 % Presentation figures from saved registration arrays; no registration rerun.
 % Outputs are local, ignored 16:9 PNGs, with transparent and dark backgrounds.
+if nargin<1,stage='all';end
+assert(any(strcmp(stage,{'all','workflow'})));
 here=fileparts(mfilename('fullpath'));root=fileparts(fileparts(here));
 out=fullfile(here,'03_registration','explainer');
 if ~isfolder(out),mkdir(out);end
@@ -14,39 +16,42 @@ ea=[ma.before.propagated_edge_distance_pixels, ...
  ma.translation_only.propagated_edge_distance_pixels,ma.final.propagated_edge_distance_pixels];
 eb=[mb.edge_distance_before_pixels,mb.propagated_edge_distance_after_pixels];
 assert(all(isfinite([ea eb])) && all([ea eb]>0));
-shift=norm(ma.initial_translation_forward_pixels);
 accent=[.40 .84 .94];muted=[.77 .80 .86];
 
-% Main figure: actual before, intermediate, and final overlays for Case A.
+% General workflow illustrated by actual Case A overlays; no case metrics.
 f=canvas();
-label(f,[.04 .925 .92 .055],'Image registration: align the same anatomy',29,'w','bold');
+label(f,[.04 .925 .92 .055],'Image registration workflow',29,'w','bold');
 label(f,[.04 .875 .92 .037], ...
- 'Keep portal venous CT fixed. Align delayed CT globally, then refine it locally.',16,muted);
+ 'Keep one scan fixed. Align the moving scan globally when needed, then refine it locally.',16,muted);
 legendLabels(f,.831);
 x=[.04 .3635 .687];w=.273;
-headings={'1  Before registration','2  Global translation','3  Local demons registration'};
-descriptions={'Scans start at different positions', ...
- sprintf('Shift the whole DEL image by %.1f pixels',shift), ...
- 'Refine alignment with a smooth deformation'};
+headings={'1  Before alignment','2  Global alignment','3  Local refinement (demons)'};
+descriptions={{'Select the fixed and moving scans.', ...
+ 'Compare corresponding anatomy.'}, ...
+ {'Align overall position when needed.', ...
+ 'Keep the reference image fixed.'}, ...
+ {'Estimate smooth local displacements.', ...
+ 'Warp the moving scan to the reference.'}};
 moving={a.moving,a.two.initial,a.two.registered};
 for k=1:3
  label(f,[x(k) .781 w .036],headings{k},18,'w','bold');
  imagePanel(f,[x(k) .286 w w*16/9],overlayRGB(a.fixed,moving{k}));
- label(f,[x(k) .238 w .035],descriptions{k},13.5,muted);
- label(f,[x(k) .183 w .048],sprintf('%.2f px',ea(k)),27,accent,'bold');
- label(f,[x(k) .149 w .03],'Propagated-edge distance',12.5,muted);
+ label(f,[x(k) .169 w .09],descriptions{k},16,muted);
 end
 for xx=[.323 .6465]
  annotation(f,'arrow',[xx xx+.027],[.53 .53], ...
   'Color',accent,'LineWidth',2,'HeadLength',9,'HeadWidth',9);
 end
-label(f,[.04 .095 .92 .035], ...
- 'Case A: most of the visible correction comes from global alignment.',17,'w','bold');
-label(f,[.04 .055 .92 .028], ...
- 'Edge distance is a structural proxy, not landmark error. Lower is better; residual colors also reflect contrast differences.',11.5,muted);
-label(f,[.04 .021 .92 .025], ...
- 'Case A: PV 100 / DEL 71 | 2D slice registration | Same display window throughout: stored value - 8192, [-200, 300]; not calibrated HU.',10.5,muted);
+label(f,[.04 .078 .92 .04], ...
+ 'Review alignment using anatomical landmarks and overlays.',18,'w','bold');
+label(f,[.04 .031 .92 .03], ...
+ 'Illustrative CT example | Residual color can reflect contrast differences as well as misalignment.',12,muted);
 exportFigure(f,fullfile(out,'01_registration_workflow'),3);
+if strcmp(stage,'workflow')
+ after=cellfun(@fileHash,sources,'UniformOutput',false);
+ assert(isequal(before,after),'Saved registration arrays must remain byte-identical.');
+ fprintf('PASS: general workflow exported; source arrays unchanged.\n');return
+end
 
 % Companion: show both cases, including the conflicting Case B edge measure.
 f=canvas();
