@@ -26,139 +26,139 @@
           },
           "lesion": {
             "pixels": 215,
-            "mae": 3.8027355642036129,
-            "rmse": 4.54282195115517,
-            "bias": -0.019319970770253391,
-            "max_absolute": 12.985651588538531
+            "mae": 3.3090540431071847,
+            "rmse": 4.0190512913366447,
+            "bias": 0.050373863392992782,
+            "max_absolute": 9.5970254617277533
           },
           "surrounding10pixels": {
             "pixels": 832,
-            "mae": 3.4351143824601369,
-            "rmse": 4.2645963381174452,
-            "bias": -0.017066479092522312,
-            "max_absolute": 13.965535621032359
+            "mae": 3.6566101893530916,
+            "rmse": 4.5136213831764236,
+            "bias": -0.0337097153083881,
+            "max_absolute": 13.428993845303921
           }
         },
         "insertion": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 14.965416698630651,
-            "rmse": 65.17020008828743,
-            "bias": -1.9437112353992396,
-            "max_absolute": 1572.9519892576491
+            "mae": 14.964739240108468,
+            "rmse": 65.170056926794075,
+            "bias": -1.9437114031095306,
+            "max_absolute": 1572.9505268846224
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 3.229644339229758,
-            "rmse": 4.2967603183711764,
-            "bias": -0.00013798340934528588,
-            "max_absolute": 53.298321533337
+            "mae": 3.2270913415993907,
+            "rmse": 4.2899086677479641,
+            "bias": -0.00011104887450934367,
+            "max_absolute": 53.302380053459274
           },
           "placement_region": {
             "pixels": 644,
-            "mae": 4.4827398662899842,
-            "rmse": 5.8038636861163981,
-            "bias": 0.0626765020793721,
-            "max_absolute": 32.686668179871049
+            "mae": 4.1407252703035757,
+            "rmse": 5.0470007430011083,
+            "bias": 0.094737029614316834,
+            "max_absolute": 14.863308005629733
           },
           "lesion": {
             "pixels": 215,
-            "mae": 4.5671589446898677,
-            "rmse": 6.1743708792488023,
-            "bias": -0.5258728982405152,
-            "max_absolute": 32.686668179871049
+            "mae": 3.6839046311469903,
+            "rmse": 4.6487994856059682,
+            "bias": -0.49109257108153376,
+            "max_absolute": 14.481170991795807
           },
           "surrounding10pixels": {
             "pixels": 832,
-            "mae": 3.6520284977693573,
-            "rmse": 4.7790276433572672,
-            "bias": 0.11467225442887988,
-            "max_absolute": 31.964715179835366
+            "mae": 3.7582615971211961,
+            "rmse": 4.6830090934742765,
+            "bias": 0.10709166060676978,
+            "max_absolute": 14.863308005629733
           }
         },
         "matched": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 2.6731540997065937E-12,
-            "rmse": 3.578454321298059E-12,
-            "bias": -2.3757910447438045E-15,
-            "max_absolute": 4.5474735088646412E-11
+            "mae": 2.6655630675132989E-12,
+            "rmse": 3.5796114632500411E-12,
+            "bias": 1.5725173442039664E-14,
+            "max_absolute": 3.8198777474462986E-11
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 2.845783289890711E-12,
-            "rmse": 3.7824554437654293E-12,
-            "bias": 3.5691557466653648E-14,
-            "max_absolute": 4.5474735088646412E-11
+            "mae": 2.8181174247740947E-12,
+            "rmse": 3.7348028496965158E-12,
+            "bias": 2.4218429752950463E-14,
+            "max_absolute": 3.637978807091713E-11
           },
           "placement_region": {
             "pixels": 644,
-            "mae": 9.2135767614387945E-12,
-            "rmse": 1.1754136011101579E-11,
-            "bias": -5.0558866961911228E-13,
-            "max_absolute": 4.5474735088646412E-11
+            "mae": 9.7474106081316E-12,
+            "rmse": 1.2361324829483186E-11,
+            "bias": -5.0841318732648157E-13,
+            "max_absolute": 3.8198777474462986E-11
           },
           "lesion": {
             "pixels": 215,
-            "mae": 1.1023921827070935E-11,
-            "rmse": 1.3726343532825784E-11,
-            "bias": 2.115103957611461E-13,
-            "max_absolute": 3.637978807091713E-11
+            "mae": 1.1789589459726283E-11,
+            "rmse": 1.4681024787726118E-11,
+            "bias": 5.6261765272464866E-13,
+            "max_absolute": 3.8198777474462986E-11
           },
           "surrounding10pixels": {
             "pixels": 832,
-            "mae": 8.6095916720716134E-12,
-            "rmse": 1.0970451326021072E-11,
-            "bias": -3.2575651577924594E-13,
-            "max_absolute": 4.5474735088646412E-11
+            "mae": 9.43163496021253E-12,
+            "rmse": 1.1748777651519859E-11,
+            "bias": -9.8382840336013876E-14,
+            "max_absolute": 3.637978807091713E-11
           }
         },
         "incremental": {
           "all_pixels": {
             "pixels": 262144,
-            "mae": 0.011469349639787699,
-            "rmse": 0.16977319742580763,
-            "bias": 7.41816092517996E-6,
-            "max_absolute": 34.029728989737123
+            "mae": 0.0086814964444036653,
+            "rmse": 0.12463691091145888,
+            "bias": 7.2504506347767289E-6,
+            "max_absolute": 16.777743644549446
           },
           "central150mm": {
             "pixels": 115816,
-            "mae": 0.013994889737434516,
-            "rmse": 0.23676218767919566,
-            "bias": -1.306489499378151E-5,
-            "max_absolute": 34.029728989737123
+            "mae": 0.0069981270944532645,
+            "rmse": 0.074048243206131292,
+            "bias": 1.386963984216069E-5,
+            "max_absolute": 8.0599297714561544
           },
           "placement_region": {
             "pixels": 644,
-            "mae": 1.2770801768832449,
-            "rmse": 3.0985228634053819,
-            "bias": -0.048365833469062737,
-            "max_absolute": 34.029728989737123
+            "mae": 0.80123829995686835,
+            "rmse": 1.5917894137153685,
+            "bias": -0.016305305934118008,
+            "max_absolute": 10.556336629049838
           },
           "lesion": {
             "pixels": 215,
-            "mae": 2.4808459359781581,
-            "rmse": 4.558063535280299,
-            "bias": -0.50655292747026182,
-            "max_absolute": 34.029728989737123
+            "mae": 2.20870599703979,
+            "rmse": 3.4222935652387729,
+            "bias": -0.54146643447452647,
+            "max_absolute": 16.777743644549446
           },
           "surrounding10pixels": {
             "pixels": 832,
-            "mae": 0.62687838983581934,
-            "rmse": 1.8901688203037768,
-            "bias": 0.1317387335214022,
-            "max_absolute": 22.806293590924724
+            "mae": 0.50304974816247872,
+            "rmse": 1.345940458469707,
+            "bias": 0.14080137591515787,
+            "max_absolute": 13.683035610121806
           }
         }
       },
       "checks": {
         "unmodified_outside_mask": true,
         "identical_replacement_values": true,
-        "placement_containment": true,
+        "placement_containment": false,
         "native_lesion_preserved": false,
-        "projection_linearity_relative_l2": 3.4526788374364641E-17,
-        "fbp_additivity_max_absolute": 6.9748876813102711E-11,
-        "matched_methods_max_absolute": 4.5474735088646412E-11,
+        "projection_linearity_relative_l2": 3.4326632593513283E-17,
+        "fbp_additivity_max_absolute": 6.4243402264629879E-11,
+        "matched_methods_max_absolute": 3.8198777474462986E-11,
         "healthy_finer_integration_relative_l2": 1.6118876481770392E-7
       },
       "metadata": {
@@ -204,7 +204,7 @@
         "validation_source": "images/direct_reference_case_b_del_slice071/validate_reference_numerics.m",
         "validation_source_sha256": "54f1ed2103bba7fb36e3d7a3b535af197515d0b27e441473e6e5445c8d488959",
         "reference_fbp_sha256": "325c1cf694447f2d586bbdbdb4016c1c41d79ff03b1cd42c0b9cd65935efa1d8",
-        "workflow_sha256": "7c5c7b8b1faf279e1596d40d6cce93eec1dc54b71bf880c630b9285e5dc0cdeb",
+        "workflow_sha256": "ec72de164bfecf737a9f5270b7f18ce6ef1ee405efb98fe73fa96dcc30b3c5d7",
         "matlab_version": "23.2.0.3097123 (R2023b) Update 11"
       },
       "placement": {
@@ -253,9 +253,22 @@
           247
         ],
         "display_patch_columns": [
+          442,
+          460
+        ],
+        "initial_fit_patch_rows": [
+          230,
+          247
+        ],
+        "initial_fit_patch_columns": [
           439,
           457
         ],
+        "display_translation_rows_columns": [
+          0,
+          3
+        ],
+        "translation_note": "Case A: owner-requested +3 display columns after the original fit, retaining its patch and 95% scale. Original ROI retained; containment is measured, not imposed on the prescribed shift. Case B: no translation.",
         "source_patch_size_rows_columns": [
           18,
           19
@@ -266,8 +279,8 @@
         ],
         "source_mask_pixels": 246,
         "inserted_mask_pixels": 215,
-        "fraction_inside_placement_region": 1,
-        "minimum_distance_to_outside_region_pixel_centers": 1,
+        "fraction_inside_placement_region": 0.8651162790697674,
+        "minimum_distance_to_outside_region_pixel_centers": 0,
         "scale_fit_attempts": [
           {
             "scale": 1,
