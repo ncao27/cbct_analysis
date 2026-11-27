@@ -9,7 +9,9 @@ stages, but the figure contains no case-specific shift, pixel metrics, or
 performance takeaway. **02_case_comparison.png** retains the separate quantitative
 comparison of both cases without presenting Case B as a uniformly successful result.
 
-Both figures are 3200 × 1800 pixels (16:9). The main PNGs have transparent
+The workflow figure is 3600 × 1800 pixels (2:1), with square CT panels that
+preserve anatomy proportions. The companion comparison remains 3200 × 1800
+pixels (16:9). The main PNGs have transparent
 backgrounds and light text for dark slides; `_dark.png` versions have a dark
 background already applied. CT panels remain opaque. `qa/` contains reduced
 dark previews. All images are local and Git-ignored.
@@ -69,6 +71,8 @@ workflow PNGs and preview. The earlier case-specific workflow is preserved in
 `images/presentation_archive/registration_workflow_before_generalization_20261127/`.
 The version before adding the motion diagrams is preserved in
 `images/presentation_archive/registration_workflow_before_motion_diagrams_20261127/`.
+The previous 16:9 workflow is preserved in
+`images/presentation_archive/registration_workflow_before_wider_layout_20261127/`.
 
 The [renderer](../../render_registration_explainer.m) reads saved arrays and
 their saved metrics. It does not run or alter registration. All overlays use
@@ -77,7 +81,8 @@ window [-200, 300]; this is not confirmed HU calibration. Case A's final values
 were sampled from the original DEL image with the composed transformation;
 the sequential panels explain the stages, not repeated resampling of the output.
 
-Both figures were visually inspected at 1600 × 900. Exports passed alpha and
+The wider workflow was visually inspected at 1600 × 800; the companion was
+inspected at 1600 × 900. Exports passed alpha and
 black/white compositing checks, and the final PNG dimensions were verified.
 SHA-256 checks confirmed both source MAT files and all presentation figures
 outside the requested workflow revision stayed byte-identical. The source
