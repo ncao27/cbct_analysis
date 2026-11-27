@@ -1,8 +1,10 @@
 # Image registration presentation figures
 
-Use **01_registration_workflow.png** to explain the general process: select
-fixed/moving scans, align globally when needed, refine locally with demons,
-then review anatomical correspondence. Real Case A overlays illustrate these
+Use **01_registration_workflow.png** to explain the general process: before
+alignment, whole-image translation, and local demons registration. Small motion
+diagrams show offset contours, uniform translation arrows, and a smoothly
+deformed grid with spatially varying arrows. These diagrams are schematic,
+not measured patient displacement fields. Real Case A overlays illustrate these
 stages, but the figure contains no case-specific shift, pixel metrics, or
 performance takeaway. **02_case_comparison.png** retains the separate quantitative
 comparison of both cases without presenting Case B as a uniformly successful result.
@@ -14,9 +16,9 @@ dark previews. All images are local and Git-ignored.
 
 ## Suggested explanation
 
-“We select a fixed reference and a moving scan. We align their overall position
-when needed, then use demons to estimate smooth local displacements and warp
-the moving scan to the reference. We review anatomical landmarks and overlays.
+“We select a fixed reference and a moving scan. Translation shifts the whole
+image together. Demons estimates smooth, locally varying displacements and
+warps the moving scan to the reference.
 In this example, green represents portal venous and magenta represents
 delayed. Similar displayed intensities combine into gray or white, although
 color differences can remain because contrast enhancement differs by phase.”
@@ -65,6 +67,8 @@ render_registration_explainer;
 Use `render_registration_explainer('workflow')` to regenerate only the general
 workflow PNGs and preview. The earlier case-specific workflow is preserved in
 `images/presentation_archive/registration_workflow_before_generalization_20261127/`.
+The version before adding the motion diagrams is preserved in
+`images/presentation_archive/registration_workflow_before_motion_diagrams_20261127/`.
 
 The [renderer](../../render_registration_explainer.m) reads saved arrays and
 their saved metrics. It does not run or alter registration. All overlays use
