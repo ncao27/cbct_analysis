@@ -150,12 +150,12 @@ end
   if numberFits>0,found=true;break;end
  end
  assert(found,'No safe placement found even at half size; inspect the ROI before proceeding.');
- % Preserve the fitted patch/scale. The owner requested exactly three display
- % columns to the right in Case A; do not move the ROI to manufacture a fit.
+ % Preserve the fitted patch/scale. Case A is one display column right of
+ % the initial fit (two left of the previous +3); retain the original ROI.
  fittedRow=row;fittedCol=col;displayTranslation=[0 0];
  if strcmp(id,'a')
   assert(row==230 && col==439 && scale==.95,'Review the original Case A fit before applying its prescribed shift.');
-  displayTranslation=[0 3];
+  displayTranslation=[0 1];
  end
  row=row+displayTranslation(1);col=col+displayTranslation(2);
  rr=row+(0:size(patch,1)-1);cc=col+(0:size(patch,2)-1);
@@ -174,7 +174,7 @@ end
   'initial_fit_patch_rows',fittedRow+[0 size(patch,1)-1], ...
   'initial_fit_patch_columns',fittedCol+[0 size(patch,2)-1], ...
   'display_translation_rows_columns',displayTranslation, ...
-  'translation_note','Case A: owner-requested +3 display columns after the original fit, retaining its patch and 95% scale. Original ROI retained; containment is measured, not imposed on the prescribed shift. Case B: no translation.', ...
+  'translation_note','Case A: owner-requested two columns left of the previous +3 placement, yielding +1 display column after the original fit. Patch and 95% scale retained. Original ROI retained; containment is measured. Case B: no translation.', ...
   'source_patch_size_rows_columns',size(s.sourcePatch),'inserted_patch_size_rows_columns',size(patch), ...
   'source_mask_pixels',nnz(s.sourcePatch),'inserted_mask_pixels',nnz(mask), ...
   'fraction_inside_placement_region',nnz(s.muscleROI & s.lesionMask)/nnz(s.lesionMask), ...
@@ -228,9 +228,9 @@ assert(contained==s.checks.placement_containment && nnz(s.lesionMask)==s.placeme
 assert(nnz(s.muscleROI & s.lesionMask)/nnz(s.lesionMask)==s.placement.fraction_inside_placement_region);
 if ~contained
  assert(strcmp(s.metadata.case,'Case A DEL slice 71') && ...
-  isequal(s.placement.display_translation_rows_columns,[0 3]),'Unapproved placement outside the selected ROI.');
+  isequal(s.placement.display_translation_rows_columns,[0 1]),'Unapproved placement outside the selected ROI.');
  assert(isequal(s.placement.display_patch_rows,s.placement.initial_fit_patch_rows) && ...
-  isequal(s.placement.display_patch_columns,s.placement.initial_fit_patch_columns+3));
+  isequal(s.placement.display_patch_columns,s.placement.initial_fit_patch_columns+1));
 end
 assert(isequal(s.healthy+s.lesionDelta,s.imageDomain));
 assert(isequal(s.healthy(~s.lesionMask),s.imageDomain(~s.lesionMask)));
@@ -261,7 +261,7 @@ annotation(f,'textbox',[.02 .93 .96 .06],'String', ...
  'EdgeColor','none','HorizontalAlignment','center','FontSize',14);
 legendText='Cyan: placement region | Orange: lesion mask';
 if isfield(s.placement,'display_translation_rows_columns') && any(s.placement.display_translation_rows_columns)
- legendText='Cyan: original placement region | Orange: lesion mask shifted 3 pixels right';
+ legendText='Cyan: original placement region | Orange: lesion mask shifted 1 pixel right of initial fit';
 end
 annotation(f,'textbox',[.02 .01 .96 .05],'String',legendText, ...
  'EdgeColor','none','HorizontalAlignment','center','FontSize',12);
