@@ -78,7 +78,7 @@ ROI overlap does not establish anatomical muscle containment.
 | --- | --- |
 | `00_muscle_placement.png` | Full healthy image and target, muscle close-up before insertion, direct insertion close-up |
 | `01_healthy_input_reconstruction_error.png` | Input image, reconstructed image, signed reconstruction error |
-| `02_insertion_comparison.png` | Left to right: direct image replacement, image replacement + FBP, projection insertion + FBP; full images and lesion details |
+| `02_insertion_comparison.png` | Two columns: direct image replacement on the left, projection insertion + FBP on the right; full images above and lesion details below |
 | `03_insertion_errors.png` | Projection reconstruction minus direct insertion, its lesion detail, incremental lesion error, matched-method residual |
 | `04_lesion_source_and_mask.png` | Source lesion, patch used for this case, insertion mask |
 
@@ -86,6 +86,13 @@ Quick links: [Case A comparison](02_insertions/case_a_muscle/02_insertion_compar
 [Case B comparison](02_insertions/case_b_muscle/02_insertion_comparison.png),
 [Case A placement](02_insertions/case_a_muscle/00_muscle_placement.png),
 [Case B placement](02_insertions/case_b_muscle/00_muscle_placement.png).
+
+The comparison uses direct replacement as the image-domain result; its two
+image-domain-plus-FBP panels have been removed. The saved matched reconstruction
+remains a numerical validation diagnostic, including its residual in the error
+figure. This layout change reuses the saved arrays without rerunning projection
+or reconstruction. Previous comparison figures are preserved in the local
+[six-panel archive](../presentation_archive/insertion_comparison_before_two_columns_20261126/).
 
 ## Computation and error interpretation
 
