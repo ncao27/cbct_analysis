@@ -283,13 +283,13 @@ title(t,{[label ': healthy patient reconstruction'],'FBP: grid-derived bandwidth
 ct(s.healthy,'Input image');ct(s.grid.healthy_reconstruction,'Reconstructed image');
 map(s.grid.healthy_error,[-100 100],'Reconstruction - input (stored units)');
 finish(f,fullfile(folder,'01_healthy_input_reconstruction_error.png'),3);
-f=figure('Visible','off','Color','w','Position',[20 20 1550 1000]);t=tiledlayout(f,2,3,'Padding','loose');
+f=figure('Visible','off','Color','w','Position',[20 20 1250 1000]);t=tiledlayout(f,2,2,'Padding','loose');
 title(t,{[label ': muscle lesion insertion'],'FBP: grid-derived bandwidth'});
-arrays={s.imageDomain,s.grid.matched_image_reconstruction,s.grid.projection_insertion};
-labels={'Image-domain replacement (direct)','Image-domain replacement + FBP','Projection-domain insertion + FBP'};
-for k=1:3,ax=ct(arrays{k},labels{k});mark(ax,box);end
-for k=1:3,ax=ct(arrays{k},[labels{k} ': detail']);axis(ax,crop);mark(ax,box);end
-finish(f,fullfile(folder,'02_insertion_comparison.png'),6);
+arrays={s.imageDomain,s.grid.projection_insertion};
+labels={'Image-domain replacement (direct)','Projection-domain insertion + FBP'};
+for k=1:2,ax=ct(arrays{k},labels{k});mark(ax,box);end
+for k=1:2,ax=ct(arrays{k},[labels{k} ': detail']);axis(ax,crop);mark(ax,box);end
+finish(f,fullfile(folder,'02_insertion_comparison.png'),4);
 f=figure('Visible','off','Color','w','Position',[20 20 1250 1050]);t=tiledlayout(f,2,2,'Padding','loose');
 title(t,{[label ': insertion errors in stored units'],'FBP: grid-derived bandwidth'});
 map(s.grid.insertion_error,[-100 100],'Projection reconstruction - direct insertion');
