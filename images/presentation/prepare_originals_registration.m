@@ -3,7 +3,7 @@ function prepare_originals_registration(stage)
 % Never writes to historical result folders or the owner's annotated image.
 if nargin<1,stage='all';end
 out=fileparts(mfilename('fullpath'));root=fileparts(fileparts(out));
-assert(any(strcmp(stage,{'all','originals','registration'})));
+assert(any(strcmp(stage,{'all','originals','registration','case_b_comparison'})));
 if any(strcmp(stage,{'all','originals'}))
  destination=fullfile(out,'01_originals');if ~isfolder(destination),mkdir(destination);end
  names={'a','b'};depths=[206 155;171 142];indices=[100 71;91 71];phases={'PV','DEL'};
@@ -29,7 +29,7 @@ if any(strcmp(stage,{'all','originals'}))
  copyExact(fullfile(root,'images/original_case_a/original_case_a_del_slice071.png'), ...
   fullfile(destination,'case_a_del_slice071_muscle_annotations.png'));
 end
-if any(strcmp(stage,{'all','registration'}))
+if any(strcmp(stage,{'all','registration','case_b_comparison'}))
  destination=fullfile(out,'03_registration');
  archive=fullfile(root,'images/presentation_archive/registration_white_background_20261127');
  % Preserve existing presentation exports once; source results are read only.
@@ -42,13 +42,15 @@ if any(strcmp(stage,{'all','registration'}))
   end
   if ~isfolder(folder),mkdir(folder);end
  end
+ if ~strcmp(stage,'case_b_comparison')
  a=load(fullfile(root,'images/registration_case_a_del_to_pv/registration_arrays.mat'), ...
   'fixed','moving','two','roi','consistency','consistencyROI','fixed3','moving3','three');
  renderCaseA(fullfile(destination,'case_a'),a.fixed,a.moving,a.two,a.roi, ...
   a.consistency,a.consistencyROI,a.fixed3,a.moving3,a.three);
+ end
  b=load(fullfile(root,'images/registration_case_b_del_to_pv/04_registration_arrays.mat'), ...
   'fixed','moving','registered','D','info','fixed3','moving3','registered3','translated','knownRegistered');
- renderCaseB(fullfile(destination,'case_b'),b);
+ renderCaseB(fullfile(destination,'case_b'),b,strcmp(stage,'case_b_comparison'));
 end
 fprintf('PASS: requested stage %s; registration exports use saved arrays only.\n',stage);
 end
@@ -108,9 +110,11 @@ ax=nexttile;a=displayRGB(f);b=displayRGB(m);valid=isfinite(m);a=a(:,:,1);b=b(:,:
 image(ax,cat(3,b,a,b));axis(ax,'image');axis(ax,'off');title(ax,label);
 end
 
-function renderCaseB(out,s)
+function renderCaseB(out,s,comparisonOnly)
 assumedOffset=8192;
-for stage={'registration','controls'}
+stages={'registration','controls'};
+if comparisonOnly,stages={'registration'};end
+for stage=stages
  f=figure('Visible','off','Color','white','Position',[50 50 1400 950]);
  layout=tiledlayout(f,2,3,'Padding','loose','TileSpacing','loose');
  title(layout,sprintf('Window [-200, 300] | stored value minus %g | assumed offset, NOT confirmed HU',assumedOffset),'FontSize',12);
@@ -120,9 +124,11 @@ for stage={'registration','controls'}
         ctPanel(s.moving,'DEL before: slice 71',assumedOffset);
         ctPanel(s.registered,'DEL after registration',assumedOffset);
         overlayPanel(s.fixed,s.moving,'Before: PV green / DEL magenta',assumedOffset);
-        overlayPanel(s.fixed,s.registered,'After: PV green / DEL magenta',assumedOffset);
-        ax=nexttile;imagesc(ax,hypot(s.D(:,:,1),s.D(:,:,2)));axis(ax,'image');axis(ax,'off');colormap(ax,parula);colorbar(ax);
-        title(ax,'Backward displacement (pixels; unchanged)');
+        % Case B has no separate translation-only result: show the fixed
+        % reference centrally, with the final overlay in panel six as in A.
+        ax=nexttile;image(ax,displayRGB(s.fixed));axis(ax,'image');axis(ax,'off');
+        title(ax,'PV reference');
+        overlayPanel(s.fixed,s.registered,'After demons: PV green / DEL magenta',assumedOffset);
         target='01_registration_comparison.png';
     case 'controls'
         ctPanel(s.fixed3(:,:,9),'3D slab: PV center',assumedOffset);
@@ -135,6 +141,15 @@ for stage={'registration','controls'}
  end
  finishRegistration(f,fullfile(out,target));
 end
+% Preserve displacement as a standalone diagnostic, in pixels (not CT intensity).
+f=figure('Visible','off','Color','white','Position',[50 50 850 750]);
+tiledlayout(f,1,1,'Padding','loose');ax=nexttile;
+displacement=hypot(s.D(:,:,1),s.D(:,:,2));
+h=imagesc(ax,displacement);axis(ax,'image');axis(ax,'off');colormap(ax,parula);
+c=colorbar(ax);c.Label.String='Displacement magnitude (pixels)';
+title(ax,'Backward sampling displacement');assert(isequaln(h.CData,displacement));
+finishRegistration(f,fullfile(out,'04_displacement_magnitude.png'));
+if comparisonOnly,return;end
         f=figure('Visible','off','Color','white','Position',[50 50 1200 560]);tiledlayout(1,2,'Padding','loose');
         a=s.moving-s.fixed;a(~s.info.ValidMask)=NaN;
         b=s.registered-s.fixed;
