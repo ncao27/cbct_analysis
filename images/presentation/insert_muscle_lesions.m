@@ -320,8 +320,35 @@ hold(ax,'on');rectangle(ax,'Position',box,'EdgeColor',[1 .3 .1],'LineWidth',1.1)
 end
 function finish(f,target,expectedImages)
 assert(numel(findall(f,'Type','image'))==expectedImages);
+% White labels for dark slides. Keep image CData and color limits unchanged.
+set(findall(f,'Type','text'),'Color','w');
+set(findall(f,'Type','textbox'),'Color','w');
+set(findall(f,'Type','colorbar'),'Color','w');
+set(findall(f,'Type','axes'),'Color','none','XColor','w','YColor','w');
+layouts=findall(f,'-isa','matlab.graphics.layout.TiledChartLayout');
+for k=1:numel(layouts)
+ layouts(k).Title.Color='w';layouts(k).Subtitle.Color='w';
+end
 drawnow;
-exportgraphics(f,target,'Resolution',160);close(f);
+% Render a fixed canvas over black and white to recover PNG alpha, including
+% antialiased text. print avoids exportgraphics' background-dependent crop.
+% Opaque image pixels agree in both renders, even pure white anatomy/masks.
+cache=tempname(fileparts(target));mkdir(cache);guard=onCleanup(@()removeCache(cache));
+blackPath=fullfile(cache,'black.png');whitePath=fullfile(cache,'white.png');
+set(f,'InvertHardcopy','off','PaperPositionMode','auto','Color','k');
+print(f,blackPath,'-dpng','-r160');
+set(f,'Color','w');print(f,whitePath,'-dpng','-r160');close(f);
+black=im2double(imread(blackPath));white=im2double(imread(whitePath));
+assert(isequal(size(black),size(white)),'Background renders must align.');
+coverage=1-median(white-black,3);coverage=max(0,min(1,coverage));
+rgb=black./max(coverage,1/255);rgb=max(0,min(1,rgb));
+alpha=im2uint8(coverage);assert(any(alpha(:)==0) && any(alpha(:)==255));
+% Check compositing accuracy before quantizing the straight-alpha PNG.
+assert(max(abs(rgb.*coverage-black),[],'all')<=2/255);
+assert(max(abs(rgb.*coverage+1-coverage-white),[],'all')<=2/255);
+imwrite(im2uint8(rgb),target,'Alpha',alpha);
+[~,~,savedAlpha]=imread(target);assert(isequal(savedAlpha,alpha));
+clear guard
 info=imfinfo(target);assert(info.Width>1000 && info.Height>500);
 end
 function installHelper(code,startText,endText,newSignature,target)
