@@ -159,17 +159,29 @@ and error maps; sinograms use views by detector elements.
 
 ## Registration and projection figures
 
-All seven registration presentation figures in [Case A](03_registration/case_a/)
+Registration presentation figures in [Case A](03_registration/case_a/)
 and [Case B](03_registration/case_b/) now have transparent figure backgrounds
 and white titles/colorbar labels for dark slides. Image panels remain opaque,
-including black support for invalid samples. Layouts, display windows, overlays,
-and numerical results are retained from the saved registration exports.
+including black support for invalid samples. Display windows and numerical results are retained from the saved registration exports.
 The original source figures and arrays remain byte-identical; prior presentation
 PNGs are preserved in the local
 [white-background archive](../presentation_archive/registration_white_background_20261127/).
 All seven alpha channels and dark-background previews were checked. MATLAB R2023b
 emitted colorbar listener warnings while laying out two figures; export completed,
 compositing assertions passed, and their colorbars were visually verified.
+Case B's comparison now places the final PV-green / registered-DEL-magenta
+alignment overlay in panel six, matching Case A's final overlay. Its bottom row
+is before registration, grayscale PV reference, and after demons. Case B has no
+separate translation-only result. The former panel-six displacement magnitude
+is saved separately as `case_b/04_displacement_magnitude.png`; blue/purple means
+smaller sampling offsets and yellow means larger offsets, measured in pixels.
+This is displacement, not an error map or CT intensity. Both new exports were
+visually checked; the other presentation figures and saved registration arrays
+remain byte-identical. The previous comparison is archived under
+`images/presentation_archive/case_b_before_overlay_panel6_20261127/`.
+Use `prepare_originals_registration('case_b_comparison')` to regenerate only
+this comparison and its displacement diagnostic from saved arrays.
+
 The earlier audit found no implementation defect requiring a Case B rerun.
 Contrast sensitivity remains a limitation; PV and DEL are both post-contrast,
 and local slab spatial correspondence is not verified from DICOM metadata.
