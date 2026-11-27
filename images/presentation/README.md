@@ -35,7 +35,7 @@ read the clean raw scans, never the drawn-on PNG pixels.
 
 | Case | Selected muscle region, as viewed in the PNG | Geometric scale | Patch rows | Patch columns | Inserted mask pixels |
 | --- | --- | ---: | --- | --- | ---: |
-| A | Right side-wall strip | 95% | 230–247 | 439–457 | 215 |
+| A | Right side-wall strip | 95% | 230–247 | 442–460 | 215 |
 | B | Left posterior marked muscle | 100% | 353–370 | 232–250 | 246 |
 
 Coordinates are MATLAB one-based display coordinates: row is vertical and
@@ -48,7 +48,12 @@ The source is 18 rows by 19 columns, with 246 nonzero pixels. Its original
 file remains unchanged. The original lesion fits Case B without resampling.
 For the selected Case A interior region, no integer translation contained the
 whole native mask; 95% was the first fitting scale when testing 100%, 95%, ...
-in descending order. Both final masks are 100% contained in their placement ROIs.
+in descending order. The owner then requested a three-column shift to the right,
+with no vertical shift or further resizing. The current Case A patch uses that
+exact translation: 186 of its 215 mask pixels (86.51%) remain inside the original
+manual placement ROI; 29 extend beyond it. Case B remains fully contained in its
+placement ROI. The earlier Case A figures and arrays are preserved in the local
+[pre-shift archive](../presentation_archive/case_a_muscle_before_right3_20261126/).
 
 Case A uses uniform scaling in both directions, with no rotation or cropping.
 Bilinear antialiasing resamples the lesion intensities; normalization by the
@@ -61,7 +66,9 @@ pixel geometry, not a verified physical tumor size.
 The cyan outlines in the placement panels are manually selected interior
 placement regions informed by the owner's marks and the clean slices. They
 are not independent anatomical segmentations. Orange outlines show the actual
-inserted masks. Containment checks validate placement within these chosen ROIs.
+inserted masks. The original Case A outline is retained so the requested shift
+is visible; the reported containment check is false for this translated mask.
+ROI overlap does not establish anatomical muscle containment.
 
 ## Figures in each muscle folder
 
@@ -115,9 +122,9 @@ only as a diagnostic reference for measuring the reconstructed lesion change.
 | --- | ---: | ---: |
 | Healthy reconstruction RMSE, all pixels | 65.16995 | 64.85631 |
 | Healthy reconstruction RMSE, central radius 150 mm | 4.28997 | 4.56963 |
-| Projection reconstruction minus direct insertion RMSE, lesion mask | 6.17437 | 3.57958 |
-| Incremental lesion error RMSE, lesion mask | 4.55806 | 3.22202 |
-| Maximum absolute difference after matched reconstruction, all pixels | 4.55e-11 | 5.46e-11 |
+| Projection reconstruction minus direct insertion RMSE, lesion mask | 4.64880 | 3.57958 |
+| Incremental lesion error RMSE, lesion mask | 3.42229 | 3.22202 |
+| Maximum absolute difference after matched reconstruction, all pixels | 3.82e-11 | 5.46e-11 |
 
 `P - I` includes reconstruction error; `P - C` tests agreement between the two
 insertion routes after the same reconstruction. Their near machine-precision
