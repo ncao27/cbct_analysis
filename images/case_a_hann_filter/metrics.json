@@ -1,0 +1,342 @@
+{
+  "metrics": {
+    "hann": [
+      {
+        "cutoff_cycles_per_radian": 480,
+        "isocenter_cutoff_cycles_per_mm": 0.64,
+        "window_at_grid_nyquist": 0,
+        "insertion": {
+          "all_pixels": {
+            "pixels": 262144,
+            "rmse": 175.42550712887476,
+            "mae": 25.215052748037891,
+            "bias": -10.824197578530509,
+            "max_absolute": 3225.1897085690052
+          },
+          "central150mm": {
+            "pixels": 115816,
+            "rmse": 15.863344199300304,
+            "mae": 8.6674701602161939,
+            "bias": -0.0452954465204187,
+            "max_absolute": 350.63369435936875
+          },
+          "placement_region": {
+            "pixels": 644,
+            "rmse": 8.9159174749531989,
+            "mae": 5.9046581692153843,
+            "bias": -0.6684395721700408,
+            "max_absolute": 46.048839638478967
+          },
+          "lesion": {
+            "pixels": 215,
+            "rmse": 9.1363188234729247,
+            "mae": 5.8904727617356443,
+            "bias": -2.0241663126571652,
+            "max_absolute": 46.048839638478967
+          },
+          "surrounding10pixels": {
+            "pixels": 832,
+            "rmse": 9.8187781976167372,
+            "mae": 6.8542243104891263,
+            "bias": 0.49589897261664034,
+            "max_absolute": 66.206211867008278
+          },
+          "detail": {
+            "pixels": 3306,
+            "rmse": 19.810512618864276,
+            "mae": 10.95045126170603,
+            "bias": -0.15379961607414303,
+            "max_absolute": 121.96858637307741
+          }
+        }
+      },
+      {
+        "cutoff_cycles_per_radian": 960,
+        "isocenter_cutoff_cycles_per_mm": 1.28,
+        "window_at_grid_nyquist": 0.50000000000000011,
+        "insertion": {
+          "all_pixels": {
+            "pixels": 262144,
+            "rmse": 85.3531918260597,
+            "mae": 13.068834461528985,
+            "bias": -4.1804802985680194,
+            "max_absolute": 1740.3053610838579
+          },
+          "central150mm": {
+            "pixels": 115816,
+            "rmse": 6.34045751239661,
+            "mae": 3.989000346288778,
+            "bias": -0.013816878038420048,
+            "max_absolute": 133.67576675910459
+          },
+          "placement_region": {
+            "pixels": 644,
+            "rmse": 5.5787476423289766,
+            "mae": 4.2968274679446132,
+            "bias": -0.17546102615195264,
+            "max_absolute": 24.864571808540859
+          },
+          "lesion": {
+            "pixels": 215,
+            "rmse": 5.9610296916471945,
+            "mae": 4.4826884314400068,
+            "bias": -0.79016652781567753,
+            "max_absolute": 24.864571808540859
+          },
+          "surrounding10pixels": {
+            "pixels": 832,
+            "rmse": 5.5101049699564539,
+            "mae": 4.3013751218226073,
+            "bias": 0.21069414944154977,
+            "max_absolute": 26.568701865356161
+          },
+          "detail": {
+            "pixels": 3306,
+            "rmse": 8.0887776338473554,
+            "mae": 5.3378436189292477,
+            "bias": -0.033627733748534873,
+            "max_absolute": 49.427482950264675
+          }
+        }
+      },
+      {
+        "cutoff_cycles_per_radian": 1714.2857142857144,
+        "isocenter_cutoff_cycles_per_mm": 2.285714285714286,
+        "window_at_grid_nyquist": 0.81871199487434487,
+        "insertion": {
+          "all_pixels": {
+            "pixels": 262144,
+            "rmse": 41.966901221600992,
+            "mae": 12.200470263644533,
+            "bias": -1.958227822786744,
+            "max_absolute": 844.83790867216624
+          },
+          "central150mm": {
+            "pixels": 115816,
+            "rmse": 9.964492326084649,
+            "mae": 7.66372349050965,
+            "bias": -0.013512324494762428,
+            "max_absolute": 56.202075212817363
+          },
+          "placement_region": {
+            "pixels": 644,
+            "rmse": 13.083303971485291,
+            "mae": 10.590654736360881,
+            "bias": -0.093329348875533,
+            "max_absolute": 38.669328703164865
+          },
+          "lesion": {
+            "pixels": 215,
+            "rmse": 12.80812257739745,
+            "mae": 10.595650637479107,
+            "bias": -0.62051666756033652,
+            "max_absolute": 34.536059608617506
+          },
+          "surrounding10pixels": {
+            "pixels": 832,
+            "rmse": 12.736620932211832,
+            "mae": 10.17426573818179,
+            "bias": 0.16493508071273327,
+            "max_absolute": 41.481076779253272
+          },
+          "detail": {
+            "pixels": 3306,
+            "rmse": 13.00527701295487,
+            "mae": 10.278184715128592,
+            "bias": -0.0098060341975186333,
+            "max_absolute": 50.581573001531979
+          }
+        }
+      }
+    ],
+    "reference_hard480": {
+      "insertion": {
+        "all_pixels": {
+          "pixels": 262144,
+          "rmse": 65.170020899236874,
+          "mae": 14.964680476998476,
+          "bias": -1.9437264154117542,
+          "max_absolute": 1572.9530918760174
+        },
+        "central150mm": {
+          "pixels": 115816,
+          "rmse": 4.291837332249445,
+          "mae": 3.228261434898235,
+          "bias": -8.32325990691965E-5,
+          "max_absolute": 53.291348308399392
+        },
+        "placement_region": {
+          "pixels": 644,
+          "rmse": 5.2939643824556706,
+          "mae": 4.3439037782053527,
+          "bias": 0.11865484855500778,
+          "max_absolute": 19.737546765596562
+        },
+        "lesion": {
+          "pixels": 215,
+          "rmse": 5.0611509414636595,
+          "mae": 4.0820696613500163,
+          "bias": -0.27170807386280293,
+          "max_absolute": 19.737546765596562
+        },
+        "surrounding10pixels": {
+          "pixels": 832,
+          "rmse": 4.4868152695309877,
+          "mae": 3.5817694451248352,
+          "bias": 0.087073740750327033,
+          "max_absolute": 14.736967299290882
+        },
+        "detail": {
+          "pixels": 3306,
+          "rmse": 5.5844024111484982,
+          "mae": 4.2612783590710475,
+          "bias": -0.0049781425862869266,
+          "max_absolute": 28.369899354255722
+        }
+      }
+    },
+    "selected_healthy": {
+      "all_pixels": {
+        "pixels": 262144,
+        "rmse": 85.3531249196431,
+        "mae": 13.06776170093662,
+        "bias": -4.1804717826833784,
+        "max_absolute": 1740.315520566058
+      },
+      "central150mm": {
+        "pixels": 115816,
+        "rmse": 6.3381914024777739,
+        "mae": 3.9876753899861472,
+        "bias": -0.013927050343501751,
+        "max_absolute": 133.67668741188027
+      },
+      "placement_region": {
+        "pixels": 644,
+        "rmse": 4.8365646112305223,
+        "mae": 3.8986797221445473,
+        "bias": -0.17126667095181458,
+        "max_absolute": 17.804646323464112
+      },
+      "lesion": {
+        "pixels": 215,
+        "rmse": 4.4737628819226929,
+        "mae": 3.7562537084554415,
+        "bias": -0.258400807578386,
+        "max_absolute": 12.610198896036309
+      },
+      "surrounding10pixels": {
+        "pixels": 832,
+        "rmse": 5.27427266552963,
+        "mae": 4.1444704332438436,
+        "bias": 0.073587401659818419,
+        "max_absolute": 26.562985676164317
+      },
+      "detail": {
+        "pixels": 3306,
+        "rmse": 7.9861860594214678,
+        "mae": 5.2511484012041842,
+        "bias": -0.033613418664853394,
+        "max_absolute": 49.429756659505074
+      }
+    },
+    "selected_incremental": {
+      "all_pixels": {
+        "pixels": 262144,
+        "rmse": 0.14628383661654479,
+        "mae": 0.0077907564350992269,
+        "bias": -8.515884639097911E-6,
+        "max_absolute": 21.894317292419146
+      },
+      "central150mm": {
+        "pixels": 115816,
+        "rmse": 0.16140751127942712,
+        "mae": 0.0052019744196201015,
+        "bias": 0.00011017230508170373,
+        "max_absolute": 21.894317292419146
+      },
+      "placement_region": {
+        "pixels": 644,
+        "rmse": 2.8731960241757157,
+        "mae": 1.3113436501390305,
+        "bias": -0.0041943552001380653,
+        "max_absolute": 21.894317292419146
+      },
+      "lesion": {
+        "pixels": 215,
+        "rmse": 4.4414308393434929,
+        "mae": 3.1319046788133522,
+        "bias": -0.53176572023729152,
+        "max_absolute": 21.894317292419146
+      },
+      "surrounding10pixels": {
+        "pixels": 832,
+        "rmse": 1.2710999942281616,
+        "mae": 0.28041058333303681,
+        "bias": 0.13710674778173135,
+        "max_absolute": 13.521590825503154
+      },
+      "detail": {
+        "pixels": 3306,
+        "rmse": 1.2998057737911162,
+        "mae": 0.27665892553087823,
+        "bias": -1.4315083681481225E-5,
+        "max_absolute": 21.894317292419146
+      }
+    }
+  },
+  "checks": {
+    "original_reproduction_max": 1.0186340659856796E-10,
+    "additivity_max": 6.5442296113410459E-11,
+    "matched_methods_max": 3.4560798667371273E-11
+  },
+  "metadata": {
+    "source": "images/presentation/02_insertions/case_a_muscle/arrays.mat",
+    "geometry": {
+      "fov_mm": 400,
+      "image_size": [
+        512,
+        512
+      ],
+      "source_to_isocenter_mm": 750,
+      "source_to_detector_mm": 1200,
+      "detector_elements": 2480,
+      "detector_pitch_mm": 0.35,
+      "views": 2000,
+      "pixel_spacing_mm": 0.78125,
+      "slice_thickness_mm": 3,
+      "detector": "curved"
+    },
+    "selection": "Predeclared sampling-based trial: Hann zero cutoff 960 cycles/radian, half-amplitude point at 480 (image-grid Nyquist at isocenter). Not optimized against patient ground truth.",
+    "filter": "Frequency response abs(f)*0.5*(1+cos(pi*f/b)) for abs(f)<=b; zero otherwise. Retains fan-beam (gamma/sin(gamma))^2 correction.",
+    "caution": "The 960 and detector-Nyquist windows pass frequencies above output-grid Nyquist. They are resolution/ringing tradeoffs, not strict antialias filters; fan response is position dependent.",
+    "display": "Stored value minus 8192; [-200,300] display only, not calibrated HU. Transparent canvas, white text, opaque image panels.",
+    "preserved": "Same saved projections, geometry, insertion patch, mask and difference. No input offsets, baseline restoration, error-map correction or post-reconstruction denoising.",
+    "matlab_version": "23.2.0.3097123 (R2023b) Update 11"
+  },
+  "phantom": [
+    {
+      "cutoff_cycles_per_radian": 480,
+      "interior_rmse": 0.0014696983164712936,
+      "crop_rmse": 0.051317425867394934,
+      "edge_width_10_90_mm": 1.4992709161479176,
+      "overshoot": 0.006936496727995678,
+      "undershoot": 0.0048064410554971492
+    },
+    {
+      "cutoff_cycles_per_radian": 960,
+      "interior_rmse": 0.00014616049661566894,
+      "crop_rmse": 0.036348569896784422,
+      "edge_width_10_90_mm": 0.76606850431333573,
+      "overshoot": 0.0049626245973881655,
+      "undershoot": 0.00502506153087256
+    },
+    {
+      "cutoff_cycles_per_radian": 1714.2857142857144,
+      "interior_rmse": 2.2317653455206513E-5,
+      "crop_rmse": 0.02726510948363383,
+      "edge_width_10_90_mm": 0.46736540286746031,
+      "overshoot": 0.0010886356095582972,
+      "undershoot": 0.0064538970419111734
+    }
+  ]
+}
