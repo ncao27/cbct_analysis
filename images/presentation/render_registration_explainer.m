@@ -2,10 +2,13 @@ function render_registration_explainer(stage)
 % Presentation figures from saved registration arrays; no registration rerun.
 % Local, ignored PNGs: 2:1 workflow and 16:9 comparison, transparent/dark pairs.
 if nargin<1,stage='all';end
-assert(any(strcmp(stage,{'all','workflow'})));
+assert(any(strcmp(stage,{'all','workflow','panels'})));
 here=fileparts(mfilename('fullpath'));root=fileparts(fileparts(here));
 out=fullfile(here,'03_registration','explainer');
 if ~isfolder(out),mkdir(out);end
+if strcmp(stage,'panels')
+ exportStandalonePanels(out);return
+end
 sources={fullfile(root,'images/registration_case_a_del_to_pv/registration_arrays.mat'), ...
  fullfile(root,'images/registration_case_b_del_to_pv/04_registration_arrays.mat')};
 before=cellfun(@fileHash,sources,'UniformOutput',false);
@@ -43,6 +46,7 @@ annotation(f,'arrow',[.445 .555],[.50 .50], ...
 label(f,[.04 .019 .92 .025], ...
  'Motion diagrams are schematic. CT overlays illustrate the registration stages.',11,muted);
 exportFigure(f,fullfile(out,'01_registration_workflow'),2);
+exportStandalonePanels(out);
 if strcmp(stage,'workflow')
  after=cellfun(@fileHash,sources,'UniformOutput',false);
  assert(isequal(before,after),'Saved registration arrays must remain byte-identical.');
@@ -89,6 +93,35 @@ after=cellfun(@fileHash,sources,'UniformOutput',false);
 assert(isequal(before,after),'Saved registration arrays must remain byte-identical.');
 fprintf('PASS: 2 presentation figures, transparent/dark pairs, preserved source hashes.\n');
 fprintf('Case A: %.5f -> %.5f -> %.5f px; Case B: %.5f -> %.5f px.\n',ea,eb);
+end
+
+function exportStandalonePanels(out)
+% Lossless panel exports from the native renderer's saved RGBA canvas.
+% Each includes its title, CT image, caption, and schematic underneath.
+source=fullfile(out,'01_registration_workflow.png');before=fileHash(source);
+[rgb,~,alpha]=imread(source);
+assert(isequal(size(rgb),[1800 3600 3]) && ~isempty(alpha));
+left=[.105 .595];bottom=.045;width=.30;height=.78;
+names={'03_before_registration','04_after_registration'};
+qa=fullfile(out,'qa');if ~isfolder(qa),mkdir(qa);end
+for k=1:2
+ cols=floor(left(k)*size(rgb,2))+1:round((left(k)+width)*size(rgb,2));
+ rows=round((1-bottom-height)*size(rgb,1))+1:round((1-bottom)*size(rgb,1));
+ panel=rgb(rows,cols,:);a=alpha(rows,cols);
+ % Clear margins on every side verify no foreground is clipped by the crop.
+ assert(all(a(1,:)==0) && all(a(end,:)==0));
+ assert(all(a(:,1)==0) && all(a(:,end)==0));
+ target=fullfile(out,[names{k} '.png']);imwrite(panel,target,'Alpha',a);
+ [check,~,checkAlpha]=imread(target);
+ assert(isequal(check,panel) && isequal(checkAlpha,a));
+ bg=reshape([.035 .045 .07],1,1,3);
+ dark=im2double(panel).*im2double(a)+bg.*(1-im2double(a));
+ imwrite(dark,fullfile(out,[names{k} '_dark.png']));
+ imwrite(imresize(dark,[NaN 700]),fullfile(qa,[names{k} '.png']));
+ fprintf('Saved %s: %d x %d, exact RGBA crop.\n',target,size(panel,2),size(panel,1));
+end
+assert(strcmp(before,fileHash(source)),'Combined figure must remain unchanged.');
+fprintf('PASS: two standalone panels, intact titles/captions/diagrams and alpha.\n');
 end
 
 function f=canvas(width)
