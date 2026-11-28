@@ -56,7 +56,11 @@
         500,
         155
       ],
-      "extraction_note": "Visual excerpt omits the quantitative table; complete version retains it. Both omit the caption and surrounding article text."
+      "extraction_note": "Visual excerpt omits the quantitative table; complete version retains it. Both omit the caption and surrounding article text.",
+      "transparent_file": "hu2023_figure6_control_transparent.png",
+      "transparent_export_note": "Transparent surrounding canvas and white labels for dark slides. All twelve diagram/CT panels preserve original RGB pixels and remain fully opaque. Original excerpt unchanged.",
+      "transparent_slide_credit": "Hu et al., Label-Free Liver Tumor Segmentation, CVPR 2023, Fig. 6 (visual excerpt; background and labels adapted).",
+      "transparent_export_script": "export_hu_figure6_transparent.m"
     },
     {
       "rank": 2,
@@ -108,6 +112,7 @@
     "pezeshk2017_figure6_insertion.jpg": "da1ee8046ff03e46576acad9c5e41166ee41e7c4f2be1b3a88f5c686d68b1d67",
     "hu2023_figure2_training.png": "74f9f9380b42dad66d3f37b4782d2e0708f3a82ca50729307a1cb222156731f1",
     "hu2023_label_free_liver_tumor_segmentation.pdf": "521e30614d4f86bf97ef7447f7e122dca9c6a5307ee70a7c30da33aa18144a8c",
-    "robins_figure4_ground_truth_insertion.jpg": "084bdc249e70bb852fa68d34682ebb637a92b27e01ef19bc507cd0746ea4b8df"
+    "robins_figure4_ground_truth_insertion.jpg": "084bdc249e70bb852fa68d34682ebb637a92b27e01ef19bc507cd0746ea4b8df",
+    "hu2023_figure6_control_transparent.png": "e8945052520ccea09f60ede99acbd331190e5d1c21c30ea745e6fd06e34a59fc"
   }
 }
