@@ -18,6 +18,14 @@ backgrounds and light text for dark slides; `_dark.png` versions have a dark
 background already applied. CT panels remain opaque. `qa/` contains reduced
 dark previews. All images are local and Git-ignored.
 
+For independent placement on a slide, use **03_before_registration.png** and
+**04_after_registration.png**. Each is 1080 × 1404 pixels and retains its panel
+title, CT image, caption, and motion diagram. These are exact RGBA crops of the
+combined workflow, with transparent margins and white/light text. Matching
+`_dark.png` files are available. Both exports were visually checked, their saved
+pixels and alpha match the source crops exactly, and all crop edges have clear
+margins. The combined figure and other existing figures remain byte-identical.
+
 ## Suggested explanation
 
 “We select a fixed reference and a moving scan. Translation shifts the whole
@@ -69,7 +77,10 @@ render_registration_explainer;
 ```
 
 Use `render_registration_explainer('workflow')` to regenerate only the general
-workflow PNGs and preview. The earlier case-specific workflow is preserved in
+workflow PNGs, standalone panels, and previews. Use
+`render_registration_explainer('panels')` to export only the standalone panels
+from the existing workflow PNG without re-rendering it or loading patient arrays.
+The earlier case-specific workflow is preserved in
 `images/presentation_archive/registration_workflow_before_generalization_20261127/`.
 The version before adding the motion diagrams is preserved in
 `images/presentation_archive/registration_workflow_before_motion_diagrams_20261127/`.
