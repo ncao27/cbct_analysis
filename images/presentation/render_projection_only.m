@@ -93,8 +93,8 @@ end
 function render(a,folder)
 [r,c]=find(a.lesionMask);box=[min(c)-.5 min(r)-.5 max(c)-min(c)+1 max(r)-min(r)+1];
 crop=[a.cols(1)-.5 a.cols(end)+.5 a.rows(1)-.5 a.rows(end)+.5];
-f=figure('Visible','off','Color','w','Position',[20 20 800 1400]);
-t=tiledlayout(f,2,1,'Padding','compact','TileSpacing','compact');
+f=figure('Visible','off','Color','w','Position',[20 20 1350 680]);
+t=tiledlayout(f,1,2,'Padding','compact','TileSpacing','compact');
 title(t,sprintf('Case %s: projection-domain lesion insertion',a.case_id),'FontSize',18);
 ax=ct(a.reconstruction,'Reconstructed image');mark(ax,box);
 ax=ct(a.reconstruction,'Muscle lesion detail');axis(ax,crop);mark(ax,box);
