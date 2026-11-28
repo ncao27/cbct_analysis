@@ -1,0 +1,113 @@
+{
+  "purpose": "Published figure shortlist for the purpose of lesion insertion slide",
+  "selected_on": "2026-11-27",
+  "recommendation": "Use Hu Figure 6 for control/robustness, or Hu Figure 2 for training-data generation.",
+  "context": "Published liver/lung examples, not muscle-metastasis results from this repository. Keep the source citation with each figure.",
+  "papers": {
+    "hu2023": {
+      "authors": "Qixin Hu et al.",
+      "title": "Label-Free Liver Tumor Segmentation",
+      "venue": "CVPR",
+      "year": 2023,
+      "doi": "10.1109/CVPR52729.2023.00717",
+      "paper_url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Hu_Label-Free_Liver_Tumor_Segmentation_CVPR_2023_paper.pdf",
+      "downloaded_pdf_url": "https://www.cs.jhu.edu/~zongwei/publication/hu2023label.pdf",
+      "local_pdf": "hu2023_label_free_liver_tumor_segmentation.pdf"
+    },
+    "pezeshk2017": {
+      "authors": "Aria Pezeshk, Nicholas Petrick, Weijie Chen, Berkman Sahiner",
+      "title": "Seamless lesion insertion for data augmentation in CAD training",
+      "venue": "IEEE Transactions on Medical Imaging",
+      "year": 2017,
+      "volume_issue_pages": "36(4):1005-1015",
+      "doi": "10.1109/TMI.2016.2640180",
+      "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5509514/"
+    },
+    "robins2019": {
+      "authors": "Marthony Robins et al.",
+      "title": "Evaluation of simulated lesions as surrogates to clinical lesions for thoracic CT volumetry: the results of an international challenge",
+      "venue": "Academic Radiology",
+      "year": 2019,
+      "volume_issue_pages": "26(7):e161-e173",
+      "doi": "10.1016/j.acra.2018.07.022",
+      "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6414290/"
+    }
+  },
+  "figures": [
+    {
+      "rank": 1,
+      "paper_id": "hu2023",
+      "figure": 6,
+      "best_for": "Controlled lesion properties and AI robustness",
+      "description": "Concept diagrams and CT examples vary shape, size, texture, intensity, and location.",
+      "file": "hu2023_figure6_control_excerpt.png",
+      "additional_file": "hu2023_figure6_complete.png",
+      "slide_credit": "Hu et al., Label-Free Liver Tumor Segmentation, CVPR 2023, Fig. 6 (visual excerpt).",
+      "pdf_page_one_based": 8,
+      "crop_points_top_left_xywh": [
+        48,
+        70,
+        500,
+        104
+      ],
+      "complete_crop_points_top_left_xywh": [
+        48,
+        70,
+        500,
+        155
+      ],
+      "extraction_note": "Visual excerpt omits the quantitative table; complete version retains it. Both omit the caption and surrounding article text."
+    },
+    {
+      "rank": 2,
+      "paper_id": "hu2023",
+      "figure": 2,
+      "best_for": "Expanding AI training data with paired labels",
+      "description": "Contrasts manually annotated training with synthetic tumor image-label generation.",
+      "file": "hu2023_figure2_training.png",
+      "slide_credit": "Hu et al., Label-Free Liver Tumor Segmentation, CVPR 2023, Fig. 2.",
+      "pdf_page_one_based": 3,
+      "crop_points_top_left_xywh": [
+        48,
+        70,
+        241,
+        150
+      ],
+      "extraction_note": "Full figure artwork, excluding caption and surrounding article text. Performance bars belong to the authors’ liver study."
+    },
+    {
+      "rank": 3,
+      "paper_id": "pezeshk2017",
+      "figure": 6,
+      "best_for": "Simple visual explanation of lesion insertion",
+      "description": "Four panels show the source nodule, target, and insertion with and without boundary outlines.",
+      "file": "pezeshk2017_figure6_insertion.jpg",
+      "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5509514/figure/F6/",
+      "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/71de/5509514/9f64be0b1ff5/nihms865311f6.jpg",
+      "slide_credit": "Pezeshk et al., IEEE Trans. Med. Imaging, 2017, Fig. 6.",
+      "extraction_note": "Unmodified original PMC JPEG."
+    },
+    {
+      "rank": 4,
+      "paper_id": "robins2019",
+      "figure": 4,
+      "best_for": "Known lesion geometry and virtual insertion",
+      "description": "Real CT tumor, segmentation mask, derived 3D model, and CT with a virtually inserted lesion.",
+      "file": "robins_figure4_ground_truth_insertion.jpg",
+      "figure_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6414290/figure/F4/",
+      "image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d6d1/6414290/4ba359c19d9a/nihms-1505614-f0004.jpg",
+      "slide_credit": "Robins et al., Academic Radiology, 2019, Fig. 4.",
+      "extraction_note": "Unmodified original PMC JPEG; nominal geometry is known, but image-rendered boundaries can be affected by resolution."
+    }
+  ],
+  "pdf_rendering": "Apple PDFKit, 4 pixels per PDF point, white background. Rectangles use top-left page coordinates. No image content regenerated or retouched.",
+  "validation": "All selected figures visually inspected. Original JPEG copies verified byte-for-byte. All downloaded/extracted assets Git-ignored.",
+  "asset_sha256": {
+    "hu2023_figure6_control_excerpt.png": "3bbc02101a84d321c466feb9689faf6769561c4a9d00fdfc523e30a13988c57a",
+    "hu2023_figure6_complete.png": "74e11a128ecce61b7dab00c9a888a1cae1568f1f20862e1de68ce72602351d04",
+    "pezeshk2017_figure6_insertion.jpg": "da1ee8046ff03e46576acad9c5e41166ee41e7c4f2be1b3a88f5c686d68b1d67",
+    "hu2023_figure2_training.png": "74f9f9380b42dad66d3f37b4782d2e0708f3a82ca50729307a1cb222156731f1",
+    "hu2023_label_free_liver_tumor_segmentation.pdf": "521e30614d4f86bf97ef7447f7e122dca9c6a5307ee70a7c30da33aa18144a8c",
+    "robins_figure4_ground_truth_insertion.jpg": "084bdc249e70bb852fa68d34682ebb637a92b27e01ef19bc507cd0746ea4b8df"
+  }
+}
