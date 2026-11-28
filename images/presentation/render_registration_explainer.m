@@ -22,29 +22,27 @@ accent=[.40 .84 .94];muted=[.77 .80 .86];
 f=canvas(18);
 label(f,[.04 .925 .92 .055],'Image registration workflow',29,'w','bold');
 label(f,[.04 .875 .92 .037], ...
- 'Translation aligns overall position; demons refines local shape while the reference stays fixed.',16,muted);
+ 'Align the moving scan to the fixed reference using global alignment and local demons refinement.',16,muted);
 legendLabels(f,.831);
-x=[.04 .3635 .687];w=.273;
-headings={'1  Before alignment','2  Translation','3  Demons registration'};
+x=[.12 .61];w=.27;
+headings={'1  Before registration','2  After registration'};
 descriptions={'Fixed reference + moving scan', ...
- 'Shift the whole image together', ...
  'Apply smooth, locally varying displacements'};
-moving={a.moving,a.two.initial,a.two.registered};
-for k=1:3
- label(f,[x(k) .781 w .036],headings{k},18,'w','bold');
- % Keep each CT panel square while widening the surrounding canvas.
- imageWidth=w*16/18;
- imagePanel(f,[x(k)+(w-imageWidth)/2 .286 imageWidth w*16/9],overlayRGB(a.fixed,moving{k}));
- label(f,[x(k) .232 w .035],descriptions{k},15,muted);
- motionDiagram(f,[x(k) .064 w .145],k,accent);
+% The final saved result still includes global initialization plus demons;
+% only the intermediate translation panel is omitted from this presentation.
+moving={a.moving,a.two.registered};diagramStages=[1 3];
+for k=1:2
+ label(f,[x(k) .781 .35 .036],headings{k},18,'w','bold');
+ % Square image panels on the retained 2:1 canvas.
+ imagePanel(f,[x(k) .23 w 2*w],overlayRGB(a.fixed,moving{k}));
+ label(f,[x(k) .185 .35 .035],descriptions{k},15,muted);
+ motionDiagram(f,[x(k) .052 w .115],diagramStages(k),accent);
 end
-for xx=[.323 .6465]
- annotation(f,'arrow',[xx xx+.027],[.53 .53], ...
-  'Color',accent,'LineWidth',2,'HeadLength',9,'HeadWidth',9);
-end
+annotation(f,'arrow',[.445 .555],[.50 .50], ...
+ 'Color',accent,'LineWidth',2,'HeadLength',9,'HeadWidth',9);
 label(f,[.04 .019 .92 .025], ...
  'Motion diagrams are schematic. CT overlays illustrate the registration stages.',11,muted);
-exportFigure(f,fullfile(out,'01_registration_workflow'),3);
+exportFigure(f,fullfile(out,'01_registration_workflow'),2);
 if strcmp(stage,'workflow')
  after=cellfun(@fileHash,sources,'UniformOutput',false);
  assert(isequal(before,after),'Saved registration arrays must remain byte-identical.');
