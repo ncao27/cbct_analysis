@@ -1,9 +1,11 @@
 # Image registration presentation figures
 
-Use **01_registration_workflow.png** to explain the general process: before
-alignment, whole-image translation, and local demons registration. Small motion
-diagrams show offset contours, uniform translation arrows, and a smoothly
-deformed grid with spatially varying arrows. These diagrams are schematic,
+Use **01_registration_workflow.png** for a two-panel comparison: before and
+after registration. The intermediate translation panel and its uniform-arrow
+diagram have been removed. The final saved result still includes global
+initialization plus local demons refinement; this is a presentation change only.
+Small motion diagrams show offset contours and a smoothly deformed grid with
+spatially varying arrows. These diagrams are schematic,
 not measured patient displacement fields. Real Case A overlays illustrate these
 stages, but the figure contains no case-specific shift, pixel metrics, or
 performance takeaway. **02_case_comparison.png** retains the separate quantitative
@@ -73,6 +75,8 @@ The version before adding the motion diagrams is preserved in
 `images/presentation_archive/registration_workflow_before_motion_diagrams_20261127/`.
 The previous 16:9 workflow is preserved in
 `images/presentation_archive/registration_workflow_before_wider_layout_20261127/`.
+The previous three-panel workflow is preserved in
+`images/presentation_archive/registration_workflow_before_two_panels_20261127/`.
 
 The [renderer](../../render_registration_explainer.m) reads saved arrays and
 their saved metrics. It does not run or alter registration. All overlays use
