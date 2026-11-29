@@ -1,11 +1,13 @@
 function insert_muscle_lesions(stage,caseID)
 % Muscle-target insertion using the existing validated grid-bandwidth pipeline.
-% Stages: placement, compute, figures, metrics. Cases: a, b, all (default).
+% Stages: placement, compute, figures, metrics, placement_presentation.
+% placement_presentation exports a new figure with lesion outlines only after insertion.
+% Cases: a, b, all (default).
 % Never reads annotated PNG pixels as reconstruction inputs. No baseline fix.
 if nargin<1,stage='compute';end
 if nargin<2,caseID='all';end
 out=fileparts(mfilename('fullpath'));root=fileparts(fileparts(out));
-assert(ismember(stage,{'placement','compute','figures','metrics'}));
+assert(ismember(stage,{'placement','compute','figures','metrics','placement_presentation'}));
 assert(ismember(caseID,{'a','b','all'}));
 if strcmp(stage,'metrics')
  target=fullfile(out,'metrics.json');payload=jsondecode(fileread(target));
@@ -23,6 +25,9 @@ ids={caseID};if strcmp(caseID,'all'),ids={'a','b'};end
 for k=1:numel(ids)
  id=ids{k};folder=caseFolder(out,id);checkIgnored(root,folder);
  if ~isfolder(folder),mkdir(folder);end
+ if strcmp(stage,'placement_presentation')
+  s=load(fullfile(folder,'arrays.mat'));renderPlacement(s,folder,false);continue
+ end
  if strcmp(stage,'figures')
   s=load(fullfile(folder,'arrays.mat'));renderPlacement(s,folder);renderResults(s,folder);continue
  end
@@ -109,7 +114,8 @@ end
 function checkIgnored(root,folder)
 % Check privacy before writing any patient image, mask, sinogram or array.
 for name={'arrays.mat','placement.mat','00_muscle_placement.png','01_healthy_input_reconstruction_error.png', ...
- '02_insertion_comparison.png','03_insertion_errors.png','04_lesion_source_and_mask.png'}
+ '02_insertion_comparison.png','03_insertion_errors.png','04_lesion_source_and_mask.png', ...
+ '00_muscle_placement_target_only_before.png'}
  target=fullfile(folder,name{1});
  [status,~]=system(['git -C ' shellQuote(root) ' check-ignore -q -- ' shellQuote(target)]);
  assert(status==0,'Output is not Git-ignored: %s',target);
@@ -251,7 +257,8 @@ for k=1:numel(names)
  end
 end
 end
-function renderPlacement(s,folder)
+function renderPlacement(s,folder,showLesionBefore)
+if nargin<3,showLesionBefore=true;end
 [box,crop]=lesionBox(s.lesionMask);label=s.metadata.case;
 % Reserve a fixed header band: the differently cropped contour axes can make
 % tiledlayout overlap its shared title when exported by MATLAB R2023b.
@@ -265,9 +272,15 @@ if isfield(s.placement,'display_translation_rows_columns') && any(s.placement.di
 end
 annotation(f,'textbox',[.02 .01 .96 .05],'String',legendText, ...
  'EdgeColor','none','HorizontalAlignment','center','FontSize',12);
-ax=ct(s.healthy,'Healthy input with target',axes(f,'Position',[.02 .12 .27 .73]));outlines(ax,s);mark(ax,box);
-ax=ct(s.healthy,'Target muscle: before insertion',axes(f,'Position',[.35 .12 .27 .73]));axis(ax,crop);outlines(ax,s);
+ax=ct(s.healthy,'Healthy input with target',axes(f,'Position',[.02 .12 .27 .73]));outlines(ax,s,showLesionBefore);
+if showLesionBefore,mark(ax,box);end
+ax=ct(s.healthy,'Target muscle: before insertion',axes(f,'Position',[.35 .12 .27 .73]));axis(ax,crop);outlines(ax,s,showLesionBefore);
 ax=ct(s.imageDomain,'Image-domain replacement',axes(f,'Position',[.68 .12 .27 .73]));axis(ax,crop);outlines(ax,s);
+if ~showLesionBefore
+ assert(numel(findall(f,'Type','contour'))==4,'Expected three cyan contours and one orange contour.');
+ assert(isempty(findall(f,'Type','rectangle')),'Before panels must not have orange boxes.');
+ finish(f,fullfile(folder,'00_muscle_placement_target_only_before.png'),3);return
+end
 finish(f,fullfile(folder,'00_muscle_placement.png'),3);
 f=figure('Visible','off','Color','w','Position',[20 20 1250 650]);t=tiledlayout(f,1,3,'Padding','loose');
 title(t,{'Source lesion and inserted lesion',sprintf('Same source lesion for both cases; Case %s scale %.0f%%',label(6),100*s.placement.scale)});
@@ -302,9 +315,10 @@ function [box,crop]=lesionBox(mask)
 [rows,cols]=find(mask);box=[min(cols)-.5 min(rows)-.5 max(cols)-min(cols)+1 max(rows)-min(rows)+1];
 crop=[max(1,min(cols)-20) min(512,max(cols)+20) max(1,min(rows)-20) min(512,max(rows)+20)];
 end
-function outlines(ax,s)
+function outlines(ax,s,showLesion)
+if nargin<3,showLesion=true;end
 hold(ax,'on');contour(ax,double(s.muscleROI),[.5 .5],'Color',[0 .75 .85],'LineWidth',1.2);
-contour(ax,double(s.lesionMask),[.5 .5],'Color',[1 .3 .1],'LineWidth',1.2);
+if showLesion,contour(ax,double(s.lesionMask),[.5 .5],'Color',[1 .3 .1],'LineWidth',1.2);end
 end
 function ax=ct(a,label,ax)
 if nargin<3,ax=nexttile;end
